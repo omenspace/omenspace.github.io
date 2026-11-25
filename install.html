@@ -4,52 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Install — OMEN Space</title>
-<meta name="description" content="Install OMEN Space on Linux (Ubuntu, Debian, Fedora, Arch, CachyOS, Artix OpenRC, openSUSE, NixOS).">
-<meta name="theme-color" content="#0f1114">
+<meta name="description" content="Install OMEN Space v2.4.3 on Linux (Ubuntu, Debian, Fedora, Arch, CachyOS, Artix OpenRC, openSUSE, NixOS).">
+<meta name="theme-color" content="#0b0d11">
 <link rel="icon" href="images/omenspace.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.dataset.theme=localStorage.getItem('omenspace-theme')||'dark'</script>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-keep-title="1">
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap hdr-in">
     <a class="brand" href="index.html">
       <img src="images/omenspace.png" alt="OMEN Space" width="22" height="22">
       <span>OMEN Space</span>
-      <span class="ver">v2.3.0</span>
+      <span class="ver">v2.4.3</span>
     </a>
 
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html#features" data-i18n="nav.features">Özellikler</a>
       <a href="index.html#demo" data-i18n="nav.demo">Demo</a>
-      <a href="install.html" data-i18n="nav.install">Kurulum</a>
+      <a href="install.html" aria-current="page" data-i18n="nav.install">Kurulum</a>
       <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
     </nav>
 
     <div class="hdr-tools">
       <div class="dd" id="lang-dropdown">
-        <button class="dd-t" id="lang-toggle" type="button"><span id="current-lang">TR</span> ▾</button>
-        <div class="dd-m">
-          <a href="#" data-lang="tr">Türkçe</a>
-          <a href="#" data-lang="en">English</a>
-          <a href="#" data-lang="zh">中文</a>
-          <a href="#" data-lang="hi">हिन्दी</a>
-          <a href="#" data-lang="es">Español</a>
-          <a href="#" data-lang="fr">Français</a>
-          <a href="#" data-lang="ar">العربية</a>
+        <button class="dd-t" id="lang-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+          <span id="current-lang">TR</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dd-m" role="menu">
+          <a href="#" role="menuitem" data-lang="tr">Türkçe</a>
+          <a href="#" role="menuitem" data-lang="en">English</a>
+          <a href="#" role="menuitem" data-lang="zh">中文</a>
+          <a href="#" role="menuitem" data-lang="hi">हिन्दी</a>
+          <a href="#" role="menuitem" data-lang="es">Español</a>
+          <a href="#" role="menuitem" data-lang="fr">Français</a>
+          <a href="#" role="menuitem" data-lang="ar">العربية</a>
         </div>
       </div>
-      <button class="icon-btn tg" type="button" aria-label="Toggle theme">☀</button>
+      <button class="icon-btn tg" type="button" aria-label="Toggle theme">
+        <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+        </svg>
+      </button>
       <button id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </div>
 </header>
 
 <div id="menu">
+  <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
   <a href="index.html#features" data-i18n="nav.features">Özellikler</a>
   <a href="index.html#demo" data-i18n="nav.demo">Demo</a>
-  <a href="index.html" data-i18n="nav.install">Ana Sayfa</a>
   <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
   <div class="mob-tools">
     <div class="pills">
@@ -61,46 +76,61 @@
       <button type="button" data-lang="hi">HI</button>
       <button type="button" data-lang="ar">AR</button>
     </div>
-    <button class="icon-btn tg" type="button" aria-label="Toggle theme">☀</button>
+    <button class="icon-btn tg" type="button" aria-label="Toggle theme">
+      <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+      </svg>
+    </button>
   </div>
 </div>
 
-<main>
-  <section class="hero" style="padding-bottom:32px">
+<main id="main">
+  <section class="hero hero-compact">
     <div class="wrap">
       <h1 data-i18n="sec.install">Kurulum</h1>
       <p class="lead" data-i18n="install.desc"></p>
 
       <div class="cmd-group">
         <div>
-          <div class="cmd-lbl" data-i18n="install.stable">Kararlı sürüm (v2.3.0)</div>
-          <div class="cmd-box" style="margin-bottom:0">
-            <code><span class="prompt">$</span>curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash</code>
-            <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash">Copy</button>
+          <div class="cmd-lbl" data-i18n="install.stable">Kararlı sürüm (v2.4.3)</div>
+          <div class="cmd-box">
+            <code><span class="prompt">$</span>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable</code>
+            <button class="copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable">Copy</button>
           </div>
         </div>
 
         <div>
           <div class="cmd-lbl" data-i18n="install.canary">Geliştirme dalı (main / --canary)</div>
-          <div class="cmd-box" style="margin-bottom:0">
-            <code><span class="prompt">$</span>curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash -s -- --canary</code>
-            <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash -s -- --canary">Copy</button>
+          <div class="cmd-box">
+            <code><span class="prompt">$</span>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary</code>
+            <button class="copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary">Copy</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="cmd-lbl">NixOS (Flakes)</div>
+          <div class="cmd-box">
+            <code><span class="prompt">$</span>nix profile install github:yunusemreyl/omen-space</code>
+            <button class="copy-btn" type="button" data-copy="nix profile install github:yunusemreyl/omen-space">Copy</button>
           </div>
         </div>
 
         <div>
           <div class="cmd-lbl" data-i18n="install.uninstall">Kaldırmak için</div>
-          <div class="cmd-box" style="margin-bottom:0">
+          <div class="cmd-box">
             <code><span class="prompt">$</span>sudo ./setup.sh uninstall</code>
             <button class="copy-btn" type="button" data-copy="sudo ./setup.sh uninstall">Copy</button>
           </div>
         </div>
       </div>
 
-      <div class="hero-links" style="margin-bottom:0">
-        <a href="https://github.com/yunusemreyl/omen-space/releases" target="_blank" rel="noopener" class="btn">Releases (v2.3.0)</a>
+      <div class="hero-links hero-links-tight">
+        <a href="https://github.com/yunusemreyl/omen-space/releases" target="_blank" rel="noopener" class="btn">Releases (v2.4.3)</a>
         <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" class="btn">GitHub</a>
-        <a href="index.html#demo" class="text-link" data-i18n="hero.demo">Tarayıcıda Dene</a>
+        <a href="index.html#demo" class="text-link" data-i18n="hero.demo">Tarayıcıda dene</a>
       </div>
     </div>
   </section>
@@ -120,7 +150,7 @@
   <section class="sec">
     <div class="wrap">
       <h2 data-i18n="sec.windows">Windows kullanıyorsanız</h2>
-      <p class="sec-desc" style="margin-bottom:14px" data-i18n="win.desc"></p>
+      <p class="sec-desc sec-desc-tight" data-i18n="win.desc"></p>
       <ul class="alt-list">
         <li>
           <div><strong>Ohman</strong><span data-i18n="win.ohman"></span></div>

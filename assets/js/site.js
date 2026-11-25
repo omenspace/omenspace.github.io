@@ -1,4 +1,4 @@
-/* OMEN Space — clean site interactions (i18n, theme, mobile nav, showcase tabs, copy, lightbox) */
+/* OMEN Space — site interactions (i18n, theme, mobile nav, showcase tabs, copy, lightbox) */
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -66,19 +66,27 @@ document.addEventListener('DOMContentLoaded', () => {
   setLanguage(initialLang, false);
 
   if (langToggle && langDropdown) {
+    const closeDd = () => {
+      langDropdown.classList.remove('open');
+      langToggle.setAttribute('aria-expanded', 'false');
+    };
     langToggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      langDropdown.classList.toggle('open');
+      const open = langDropdown.classList.toggle('open');
+      langToggle.setAttribute('aria-expanded', String(open));
     });
     langOptions.forEach(opt => {
       opt.addEventListener('click', (e) => {
         e.preventDefault();
         setLanguage(opt.getAttribute('data-lang'), true);
-        langDropdown.classList.remove('open');
+        closeDd();
       });
     });
     document.addEventListener('click', (e) => {
-      if (!langDropdown.contains(e.target)) langDropdown.classList.remove('open');
+      if (!langDropdown.contains(e.target)) closeDd();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && langDropdown.classList.contains('open')) closeDd();
     });
   }
 
@@ -88,8 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
     localStorage.setItem('omenspace-theme', t);
-    themeBtns.forEach(b => b.textContent = (t === 'dark' ? '☀' : '☾'));
-    if (themeMeta) themeMeta.content = (t === 'dark' ? '#0b0c0e' : '#f6f7f8');
+    if (themeMeta) themeMeta.content = (t === 'dark' ? '#0b0d11' : '#f4f6f9');
   }
   setTheme(localStorage.getItem('omenspace-theme') || 'dark');
   themeBtns.forEach(b => b.addEventListener('click', () => {
@@ -122,9 +129,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (scImg && scTabs.length) {
     scTabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        scTabs.forEach(t => t.classList.toggle('on', t === tab));
+        scTabs.forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('on', active);
+          t.setAttribute('aria-selected', String(active));
+        });
         scImg.src = tab.dataset.src;
-        scImg.alt = tab.textContent.trim();
+        scImg.alt = 'OMEN Space — ' + (tab.dataset.meta || tab.textContent.trim());
         if (scMeta && tab.dataset.meta) scMeta.textContent = tab.dataset.meta;
       });
     });
@@ -137,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!text) return;
       navigator.clipboard.writeText(text.trim()).then(() => {
         const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
+        btn.textContent = 'Copied';
         btn.classList.add('copied');
         setTimeout(() => {
           btn.textContent = orig;

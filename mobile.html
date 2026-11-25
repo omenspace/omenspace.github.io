@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>OMEN Space — Linux</title>
+<meta name="description" content="HP OMEN ve Victus bilgisayarlar için açık kaynaklı Linux donanım kontrolü.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="images/omenspace.png" type="image/png">
+<link rel="canonical" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.get('view') === 'mobile') sessionStorage.setItem('os-view', 'mobile');
+  document.documentElement.dataset.theme = localStorage.getItem('omenspace-theme') || 'dark';
+})();
+</script>
+<link rel="stylesheet" href="assets/css/mobile.css">
+</head>
+<body>
+
+<header class="m-header">
+  <a href="#top" class="m-brand">
+    <img src="images/omenspace.png" alt="OMEN Space" width="28" height="28">
+    <div>
+      <div class="m-title">OMEN Space</div>
+      <div class="m-ver">v2.4.3 · Linux</div>
+    </div>
+  </a>
+  <div class="m-tools">
+    <button class="m-chip-btn" id="mLangCycle" type="button" aria-label="Change language">TR</button>
+    <button class="m-icon-btn tg" type="button" aria-label="Toggle theme">
+      <svg class="ic-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="m-main">
+  <!-- TAB 1: OVERVIEW -->
+  <section class="m-panel on" data-panel="overview">
+    <div class="m-hero">
+      <h1 data-i18n="hero.title">HP OMEN ve Victus için Linux donanım kontrolü</h1>
+      <p data-i18n="hero.desc"></p>
+      <div class="m-cta-row">
+        <button type="button" class="m-btn m-btn-primary" data-go-panel="install" data-i18n="nav.install">Kurulum</button>
+        <button type="button" class="m-btn" data-go-panel="screens" data-i18n="m.try_hud">Hızlı kontrolü dene</button>
+      </div>
+    </div>
+
+    <div class="m-card-label" data-i18n="sec.compat">Desteklenen cihazlar</div>
+    <div class="m-hw-scroll">
+      <figure class="m-hw">
+        <img src="images/omen_laptop.png" alt="OMEN Laptop" loading="lazy">
+        <figcaption><strong>OMEN 15/16/17</strong><span>MUX · Fan · RGB</span></figcaption>
+      </figure>
+      <figure class="m-hw">
+        <img src="images/victus_laptop.png" alt="Victus Laptop" loading="lazy">
+        <figcaption><strong>Victus 15/16</strong><span>WMI · Battery 0x2B</span></figcaption>
+      </figure>
+      <figure class="m-hw">
+        <img src="images/transcend14.png" alt="OMEN Transcend 14" loading="lazy">
+        <figcaption><strong>Transcend 14</strong><span>RAPL · Curves</span></figcaption>
+      </figure>
+      <figure class="m-hw">
+        <img src="images/omen35l.png" alt="OMEN 35L" loading="lazy">
+        <figcaption><strong>OMEN 35L/45L</strong><span>Desktop LED &amp; Fan</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="m-facts">
+      <div><strong>101</strong><span data-i18n="m.boards_total">Anakart tanımı</span></div>
+      <div><strong>86</strong><span data-i18n="m.boards_verified">Doğrulanmış</span></div>
+      <div><strong>~3 MB</strong><span>Rust daemon</span></div>
+    </div>
+
+    <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" class="m-gh-row">
+      <span>github.com/yunusemreyl/omen-space</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+    </a>
+  </section>
+
+  <!-- TAB 2: FEATURES & COMPATIBILITY -->
+  <section class="m-panel" data-panel="features">
+    <h2 class="m-h2" data-i18n="sec.what">Neleri kontrol eder</h2>
+    <div class="m-acc-list">
+      <details class="m-acc" open>
+        <summary><span data-i18n="cap.1.title"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i18n="cap.1.desc"></p>
+      </details>
+      <details class="m-acc" open>
+        <summary><span data-i18n="cap.2.title"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i18n="cap.2.desc"></p>
+      </details>
+      <details class="m-acc">
+        <summary><span data-i18n="cap.3.title"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i18n="cap.3.desc"></p>
+      </details>
+      <details class="m-acc">
+        <summary><span data-i18n="cap.4.title"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i18n="cap.4.desc"></p>
+      </details>
+      <details class="m-acc">
+        <summary><span data-i18n="cap.5.title"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i18n="cap.5.desc"></p>
+      </details>
+      <details class="m-acc">
+        <summary><span data-i18n="cap.6.title"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p data-i18n="cap.6.desc"></p>
+      </details>
+    </div>
+
+    <h2 class="m-h2 m-mt" data-i18n="sec.compat">Desteklenen cihazlar ve dağıtımlar</h2>
+    <dl class="m-specs">
+      <div><dt data-i18n="compat.c3.k"></dt><dd data-i18n="compat.c3.v"></dd></div>
+      <div><dt data-i18n="compat.c4.k"></dt><dd data-i18n="compat.c4.v"></dd></div>
+      <div><dt data-i18n="compat.c5.k"></dt><dd data-i18n="compat.c5.v"></dd></div>
+    </dl>
+  </section>
+
+  <!-- TAB 3: SCREENS + TOUCH-NATIVE QUICK CONTROL SIMULATOR -->
+  <section class="m-panel" data-panel="screens">
+    <h2 class="m-h2" data-i18n="m.hud_title">GNOME Hızlı Kontrol (Simülasyon)</h2>
+    <div class="m-hud-sim">
+      <div class="m-hud-top">
+        <div class="m-hud-brand">
+          <img src="images/omenspace.png" alt="" width="18" height="18">
+          <span>OMEN Quick Control</span>
+        </div>
+        <kbd>Shift+F2</kbd>
+      </div>
+      <div class="m-hud-body">
+        <div class="m-hud-lbl">Performance Mode</div>
+        <div class="m-hud-grid">
+          <button type="button" class="m-tile" data-mh="mode" data-v="eco"><strong>Quiet</strong><span>Eco</span></button>
+          <button type="button" class="m-tile on" data-mh="mode" data-v="balanced"><strong>Balanced</strong><span>Default</span></button>
+          <button type="button" class="m-tile" data-mh="mode" data-v="performance"><strong>Perf</strong><span>Max</span></button>
+        </div>
+
+        <div class="m-hud-lbl">Fan Mode</div>
+        <div class="m-hud-grid">
+          <button type="button" class="m-tile on" data-mh="fan" data-v="auto"><strong>Auto</strong><span>Curve</span></button>
+          <button type="button" class="m-tile" data-mh="fan" data-v="max"><strong>Max</strong><span>Full RPM</span></button>
+          <button type="button" class="m-tile" data-mh="fan" data-v="custom"><strong>Custom</strong><span>User</span></button>
+        </div>
+
+        <div class="m-hud-telem">
+          <div><span>CPU</span><strong id="mCpu">43°C · 9W</strong></div>
+          <div><span>GPU</span><strong id="mGpu">36°C · 4W</strong></div>
+          <div><span>Fans</span><strong id="mFan">2400 RPM</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="m-h2 m-mt" data-i18n="m.screenshots">Uygulama ekranları</h2>
+    <div class="m-sc-chips">
+      <button type="button" class="m-sc-btn on" data-src="images/perfpage.png">Performance</button>
+      <button type="button" class="m-sc-btn" data-src="images/undervoltpage.png">Power</button>
+      <button type="button" class="m-sc-btn" data-src="images/muxpage.png">MUX</button>
+      <button type="button" class="m-sc-btn" data-src="images/keyboardpage.png">RGB</button>
+      <button type="button" class="m-sc-btn" data-src="images/profilepage.png">Profiles</button>
+      <button type="button" class="m-sc-btn" data-src="images/settingspage.png">Settings</button>
+      <button type="button" class="m-sc-btn" data-src="images/diagpage.png">Debug</button>
+    </div>
+    <div class="m-sc-frame">
+      <img id="mScImg" src="images/perfpage.png" alt="OMEN Space screenshot">
+    </div>
+  </section>
+
+  <!-- TAB 4: INSTALL & SETTINGS -->
+  <section class="m-panel" data-panel="install">
+    <h2 class="m-h2" data-i18n="sec.install">Kurulum</h2>
+    <p class="m-p" data-i18n="install.desc"></p>
+
+    <div class="m-cmd-card">
+      <div class="m-cmd-lbl" data-i18n="install.stable">Kararlı sürüm (v2.4.3)</div>
+      <code>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable</code>
+      <button class="m-copy copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable">Copy</button>
+    </div>
+
+    <div class="m-cmd-card">
+      <div class="m-cmd-lbl" data-i18n="install.canary">Geliştirme dalı (main / --canary)</div>
+      <code>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary</code>
+      <button class="m-copy copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary">Copy</button>
+    </div>
+
+    <div class="m-cmd-card">
+      <div class="m-cmd-lbl">NixOS (Flakes)</div>
+      <code>nix profile install github:yunusemreyl/omen-space</code>
+      <button class="m-copy copy-btn" type="button" data-copy="nix profile install github:yunusemreyl/omen-space">Copy</button>
+    </div>
+
+    <h2 class="m-h2 m-mt" data-i18n="sec.windows">Windows kullanıyorsanız</h2>
+    <p class="m-p" data-i18n="win.desc"></p>
+    <div class="m-alt-cards">
+      <a href="https://github.com/P4R1H/ohman" target="_blank" rel="noopener">
+        <strong>Ohman</strong>
+        <span data-i18n="win.ohman"></span>
+      </a>
+      <a href="https://github.com/theantipopau/omencore" target="_blank" rel="noopener">
+        <strong>OmenCore</strong>
+        <span data-i18n="win.omencore"></span>
+      </a>
+    </div>
+
+    <div class="m-lang-box">
+      <div class="pills">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="zh">ZH</button>
+        <button type="button" data-lang="hi">HI</button>
+        <button type="button" data-lang="ar">AR</button>
+      </div>
+    </div>
+
+    <div class="m-foot">
+      <a href="https://yunusemreyl.github.io" target="_blank" rel="noopener">Yunus Emre Yılmaz</a>
+      <a href="index.html?view=desktop" data-i18n="view.desktop">Masaüstü sürüm</a>
+    </div>
+  </section>
+</main>
+
+<!-- Fixed Bottom Navigation Bar -->
+<nav class="m-tabbar" aria-label="Mobile navigation">
+  <button type="button" class="m-tab on" data-panel="overview">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span data-i18n="m.tab_home">Genel</span>
+  </button>
+  <button type="button" class="m-tab" data-panel="features">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+    <span data-i18n="nav.features">Özellikler</span>
+  </button>
+  <button type="button" class="m-tab" data-panel="screens">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    <span data-i18n="m.tab_screens">Ekranlar</span>
+  </button>
+  <button type="button" class="m-tab" data-panel="install">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span data-i18n="nav.install">Kurulum</span>
+  </button>
+</nav>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/mobile.js"></script>
+</body>
+</html>

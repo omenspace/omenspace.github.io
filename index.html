@@ -4,98 +4,126 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OMEN Space — HP OMEN ve Victus için Linux donanım kontrolü</title>
-<meta name="description" content="HP OMEN ve Victus bilgisayarlar için açık kaynaklı Linux çekirdek sürücüsü (hp-wmi / hp-omen-extra) ve GTK4 kontrol arayüzü.">
-<meta name="theme-color" content="#0f1114">
+<meta name="description" content="HP OMEN ve Victus bilgisayarlar için açık kaynaklı Linux çekirdek sürücüsü (hp-wmi / hp-omen-extra), Rust servisi ve GTK4/Libadwaita arayüzü.">
+<meta name="theme-color" content="#0b0d11">
 <link rel="icon" href="images/omenspace.png" type="image/png">
-<script>document.documentElement.dataset.theme=localStorage.getItem('omenspace-theme')||'dark'</script>
+<link rel="alternate" media="only screen and (max-width: 768px)" href="mobile.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.get('view') === 'desktop') sessionStorage.setItem('os-view', 'desktop');
+  if (params.get('view') === 'mobile') {
+    sessionStorage.setItem('os-view', 'mobile');
+    location.replace('mobile.html' + location.hash);
+    return;
+  }
+  var pref = sessionStorage.getItem('os-view');
+  var isMobile = window.matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  if (pref !== 'desktop' && isMobile) {
+    location.replace('mobile.html' + location.hash);
+    return;
+  }
+  document.documentElement.dataset.theme = localStorage.getItem('omenspace-theme') || 'dark';
+})();
+</script>
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/demo.css">
 </head>
 <body>
 
+<a class="skip-link" href="#top">Skip to content</a>
+
 <header class="site-header">
   <div class="wrap hdr-in">
     <a class="brand" href="#top">
-      <img src="images/omenspace.png" alt="OMEN Space" width="22" height="22">
+      <img src="images/omenspace.png" alt="OMEN Space" width="24" height="24">
       <span>OMEN Space</span>
-      <span class="ver">v2.3.0</span>
+      <span class="ver">v2.4.3</span>
     </a>
 
     <nav class="nav-links" aria-label="Primary">
+      <a href="#hardware" data-i18n="nav.hardware">Donanım</a>
       <a href="#features" data-i18n="nav.features">Özellikler</a>
-      <a href="#demo" data-i18n="nav.demo">Demo</a>
+      <a href="#demo" data-i18n="nav.demo">Simülatör</a>
       <a href="#install" data-i18n="nav.install">Kurulum</a>
       <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
     </nav>
 
     <div class="hdr-tools">
       <div class="dd" id="lang-dropdown">
-        <button class="dd-t" id="lang-toggle" type="button"><span id="current-lang">TR</span> ▾</button>
-        <div class="dd-m">
-          <a href="#" data-lang="tr">Türkçe</a>
-          <a href="#" data-lang="en">English</a>
-          <a href="#" data-lang="zh">中文</a>
-          <a href="#" data-lang="hi">हिन्दी</a>
-          <a href="#" data-lang="es">Español</a>
-          <a href="#" data-lang="fr">Français</a>
-          <a href="#" data-lang="ar">العربية</a>
+        <button class="dd-t" id="lang-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+          <span id="current-lang">TR</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="dd-m" role="menu">
+          <a href="#" role="menuitem" data-lang="tr">Türkçe</a>
+          <a href="#" role="menuitem" data-lang="en">English</a>
+          <a href="#" role="menuitem" data-lang="zh">中文</a>
+          <a href="#" role="menuitem" data-lang="hi">हिन्दी</a>
+          <a href="#" role="menuitem" data-lang="es">Español</a>
+          <a href="#" role="menuitem" data-lang="fr">Français</a>
+          <a href="#" role="menuitem" data-lang="ar">العربية</a>
         </div>
       </div>
-      <button class="icon-btn tg" type="button" aria-label="Toggle theme">☀</button>
+      <button class="icon-btn tg" type="button" aria-label="Toggle theme">
+        <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      <a href="mobile.html?view=mobile" class="view-pill" data-i18n="view.mobile">Mobil</a>
       <button id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </div>
 </header>
 
 <div id="menu">
+  <a href="#hardware" data-i18n="nav.hardware">Donanım</a>
   <a href="#features" data-i18n="nav.features">Özellikler</a>
-  <a href="#demo" data-i18n="nav.demo">Demo</a>
-  <a href="#install" data-i18n="nav.install">Kurulum</a>
-  <a href="install.html">Install Page</a>
+  <a href="#demo" data-i18n="nav.demo">Simülatör</a>
+  <a href="install.html" data-i18n="nav.install">Kurulum</a>
+  <a href="mobile.html?view=mobile" data-i18n="view.mobile">Mobil sürüm</a>
   <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
-  <div class="mob-tools">
-    <div class="pills">
-      <button type="button" data-lang="tr">TR</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-      <button type="button" data-lang="fr">FR</button>
-      <button type="button" data-lang="zh">ZH</button>
-      <button type="button" data-lang="hi">HI</button>
-      <button type="button" data-lang="ar">AR</button>
-    </div>
-    <button class="icon-btn tg" type="button" aria-label="Toggle theme">☀</button>
-  </div>
 </div>
 
 <main id="top">
-  <!-- HERO -->
+  <!-- ASYMMETRIC SPLIT HERO -->
   <section class="hero">
-    <div class="wrap">
-      <h1 data-i18n="hero.title">HP OMEN ve Victus için Linux donanım kontrolü</h1>
-      <p class="lead" data-i18n="hero.desc">Fan hızı, güç profilleri, GPU MUX geçişi, CPU güç limitleri ve klavye RGB aydınlatması için açık kaynaklı Linux çekirdek sürücüsü (hp-wmi / hp-omen-extra) ve GTK4 arayüzü.</p>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 data-i18n="hero.title">HP OMEN ve Victus için Linux donanım kontrolü</h1>
+        <p class="lead" data-i18n="hero.desc"></p>
 
-      <div class="cmd-box">
-        <code><span class="prompt">$</span>curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash</code>
-        <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash">Copy</button>
+        <div class="cmd-box">
+          <code><span class="prompt">$</span>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable</code>
+          <button class="copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable">Copy</button>
+        </div>
+
+        <div class="hero-actions">
+          <a href="install.html" class="btn btn-primary" data-i18n="hero.install">Kurulum rehberi</a>
+          <a href="#demo" class="btn" data-i18n="hero.demo">Tarayıcıda dene</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>Rust daemon (~3 MB)</span>
+          <span>GTK4 / Libadwaita</span>
+          <span>DKMS hp-wmi</span>
+          <span>GPL-3.0</span>
+        </div>
       </div>
 
-      <div class="hero-links">
-        <a href="install.html" class="btn btn-primary" data-i18n="hero.install">Kurulum Rehberi</a>
-        <a href="#demo" class="btn" data-i18n="hero.demo">Tarayıcıda Dene</a>
-        <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" class="text-link">GitHub</a>
-        <a href="https://github.com/yunusemreyl/omen-space/releases/tag/v2.3.0" target="_blank" rel="noopener" class="text-link">v2.3.0</a>
-      </div>
-
-      <!-- Real Application Screenshots -->
+      <!-- Real Application Screenshot Stage -->
       <div class="showcase">
         <div class="showcase-bar">
           <div class="showcase-tabs" role="tablist" aria-label="Screenshots">
-            <button class="sc-tab on" type="button" data-src="images/perfpage.png" data-meta="Performance &amp; Fans">Performance</button>
-            <button class="sc-tab" type="button" data-src="images/keyboardpage.png" data-meta="Keyboard &amp; Lightbar RGB">RGB</button>
-            <button class="sc-tab" type="button" data-src="images/undervoltpage.png" data-meta="Power Limits &amp; Undervolt">Power / Undervolt</button>
-            <button class="sc-tab" type="button" data-src="images/muxpage.png" data-meta="GPU MUX Switch">MUX</button>
-            <button class="sc-tab" type="button" data-src="images/profilepage.png" data-meta="Per-App Profiles">App Profiles</button>
-            <button class="sc-tab" type="button" data-src="images/diagpage.png" data-meta="Debug Center">Debug Center</button>
+            <button class="sc-tab on" type="button" role="tab" aria-selected="true" data-src="images/perfpage.png" data-meta="Performance &amp; Fans">Performance</button>
+            <button class="sc-tab" type="button" role="tab" aria-selected="false" data-src="images/undervoltpage.png" data-meta="Power &amp; Battery">Power</button>
+            <button class="sc-tab" type="button" role="tab" aria-selected="false" data-src="images/muxpage.png" data-meta="Graphics Switcher">MUX</button>
+            <button class="sc-tab" type="button" role="tab" aria-selected="false" data-src="images/keyboardpage.png" data-meta="RGB Studio">RGB</button>
+            <button class="sc-tab" type="button" role="tab" aria-selected="false" data-src="images/profilepage.png" data-meta="App Profiles">Profiles</button>
+            <button class="sc-tab" type="button" role="tab" aria-selected="false" data-src="images/settingspage.png" data-meta="Settings Hub">Settings</button>
+            <button class="sc-tab" type="button" role="tab" aria-selected="false" data-src="images/diagpage.png" data-meta="Diagnostics">Debug</button>
           </div>
           <span class="showcase-meta" id="showcaseMeta">Performance &amp; Fans</span>
         </div>
@@ -106,47 +134,36 @@
     </div>
   </section>
 
-  <!-- FEATURES -->
-  <section id="features" class="sec">
+  <!-- HARDWARE GALLERY & BOARD DATABASE -->
+  <section id="hardware" class="sec">
     <div class="wrap">
-      <h2 data-i18n="sec.what">Neleri kontrol eder?</h2>
-      <div class="cap-list" style="margin-top:20px">
-        <div class="cap-item">
-          <h3 data-i18n="cap.1.title">Fan ve termal profiller</h3>
-          <p data-i18n="cap.1.desc"></p>
-        </div>
-        <div class="cap-item">
-          <h3 data-i18n="cap.2.title">CPU güç limitleri ve undervolt</h3>
-          <p data-i18n="cap.2.desc"></p>
-        </div>
-        <div class="cap-item">
-          <h3 data-i18n="cap.3.title">GPU MUX geçişi</h3>
-          <p data-i18n="cap.3.desc"></p>
-        </div>
-        <div class="cap-item">
-          <h3 data-i18n="cap.4.title">Klavye ve kasa RGB</h3>
-          <p data-i18n="cap.4.desc"></p>
-        </div>
-        <div class="cap-item">
-          <h3 data-i18n="cap.5.title">Uygulama profilleri ve HUD</h3>
-          <p data-i18n="cap.5.desc"></p>
-        </div>
-        <div class="cap-item">
-          <h3 data-i18n="cap.6.title">Debug Center ve sistem dökümü</h3>
-          <p data-i18n="cap.6.desc"></p>
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="sec.compat">Desteklenen cihazlar ve dağıtımlar</h2>
+          <p class="sec-desc" data-i18n="compat.note"></p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- COMPATIBILITY -->
-  <section id="compatibility" class="sec">
-    <div class="wrap">
-      <h2 data-i18n="sec.compat">Desteklenen cihazlar ve dağıtımlar</h2>
-      <p class="sec-desc" data-i18n="compat.note"></p>
+      <div class="hw-strip">
+        <figure class="hw-fig">
+          <div class="hw-img"><img src="images/omen_laptop.png" alt="HP OMEN Laptop" loading="lazy"></div>
+          <figcaption><strong>OMEN 15 / 16 / 17 &amp; MAX 16</strong><span>WMI Fan · MUX · 4-Zone / Per-Key RGB</span></figcaption>
+        </figure>
+        <figure class="hw-fig">
+          <div class="hw-img"><img src="images/victus_laptop.png" alt="HP Victus Laptop" loading="lazy"></div>
+          <figcaption><strong>Victus 15 / 16</strong><span>Thermal Profiles · Battery 0x2B · Single-Zone</span></figcaption>
+        </figure>
+        <figure class="hw-fig">
+          <div class="hw-img"><img src="images/transcend14.png" alt="HP OMEN Transcend 14" loading="lazy"></div>
+          <figcaption><strong>OMEN Transcend 14</strong><span>RAPL Power · Custom Curves · RGB</span></figcaption>
+        </figure>
+        <figure class="hw-fig">
+          <div class="hw-img"><img src="images/omen35l.png" alt="HP OMEN 35L Desktop" loading="lazy"></div>
+          <figcaption><strong>OMEN 35L / 45L</strong><span>Desktop Chassis LED · Fan Control</span></figcaption>
+        </figure>
+      </div>
+
       <dl class="spec-table">
-        <div class="spec-row"><dt data-i18n="compat.c1.k"></dt><dd data-i18n="compat.c1.v"></dd></div>
-        <div class="spec-row"><dt data-i18n="compat.c2.k"></dt><dd data-i18n="compat.c2.v"></dd></div>
         <div class="spec-row"><dt data-i18n="compat.c3.k"></dt><dd data-i18n="compat.c3.v"></dd></div>
         <div class="spec-row"><dt data-i18n="compat.c4.k"></dt><dd data-i18n="compat.c4.v"></dd></div>
         <div class="spec-row"><dt data-i18n="compat.c5.k"></dt><dd data-i18n="compat.c5.v"></dd></div>
@@ -154,7 +171,50 @@
     </div>
   </section>
 
-  <!-- LIVE BROWSER DEMO -->
+  <!-- ARCHITECTURE & CAPABILITIES (2-column sticky split) -->
+  <section id="features" class="sec">
+    <div class="wrap arch-split">
+      <div class="arch-rail">
+        <h2 data-i18n="sec.what">Neleri kontrol eder</h2>
+        <p class="sec-desc" data-i18n="arch.desc"></p>
+        <dl class="arch-list">
+          <div><dt>omen-space-daemon</dt><dd data-i18n="arch.daemon"></dd></div>
+          <div><dt>hp-wmi / hp-omen-extra</dt><dd data-i18n="arch.driver"></dd></div>
+          <div><dt>omen-gui &amp; omen-overlay</dt><dd data-i18n="arch.gui"></dd></div>
+          <div><dt>omen-tray &amp; omen-cli</dt><dd data-i18n="arch.cli"></dd></div>
+        </dl>
+      </div>
+
+      <div class="cap-stack">
+        <div class="cap-row">
+          <h3 data-i18n="cap.1.title">Fan ve termal profiller</h3>
+          <p data-i18n="cap.1.desc"></p>
+        </div>
+        <div class="cap-row">
+          <h3 data-i18n="cap.2.title">Güç limitleri, undervolt ve batarya koruması</h3>
+          <p data-i18n="cap.2.desc"></p>
+        </div>
+        <div class="cap-row">
+          <h3 data-i18n="cap.3.title">GPU MUX ve PRIME geçişi</h3>
+          <p data-i18n="cap.3.desc"></p>
+        </div>
+        <div class="cap-row">
+          <h3 data-i18n="cap.4.title">Klavye ve kasa RGB</h3>
+          <p data-i18n="cap.4.desc"></p>
+        </div>
+        <div class="cap-row">
+          <h3 data-i18n="cap.5.title">Uygulama profilleri ve hızlı kontrol</h3>
+          <p data-i18n="cap.5.desc"></p>
+        </div>
+        <div class="cap-row">
+          <h3 data-i18n="cap.6.title">Birleşik ayarlar ve sistem dökümü</h3>
+          <p data-i18n="cap.6.desc"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE BROWSER SIMULATOR -->
   <section id="demo" class="sec">
     <div class="wrap">
       <h2 data-i18n="sec.demo">Arayüz simülasyonu</h2>
@@ -163,32 +223,28 @@
       <div class="demo-stage">
         <div class="omen-app" id="omenApp">
           <div class="oa-titlebar">
-            <span class="oa-ic">&#9776;</span>
-            <div class="oa-title"><img src="images/omenspace.png" width="18" height="18" alt=""> OMEN SPACE</div>
-            <div class="oa-wc"><i></i><i></i><i class="x"></i></div>
+            <span class="oa-ic" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </span>
+            <div class="oa-title"><img src="images/omenspace.png" width="18" height="18" alt=""> OMEN Space</div>
+            <div class="oa-wc" aria-hidden="true"><i></i><i></i><i class="x"></i></div>
           </div>
           <div class="oa-body">
             <nav class="oa-side" aria-label="OMEN Space demo">
               <button class="on" type="button" data-page="perf" aria-label="Performance" title="Performance"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/></svg></button>
-              <button type="button" data-page="power" aria-label="Advanced Power" title="Advanced Power"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
+              <button type="button" data-page="power" aria-label="Power &amp; Battery" title="Power &amp; Battery"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
               <button type="button" data-page="gpu" aria-label="Graphics" title="Graphics"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
               <button type="button" data-page="rgb" aria-label="RGB Studio" title="RGB Studio"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
               <span class="grow"></span>
-              <button id="hudBtn" type="button" aria-label="Quick HUD (Shift+F2)" title="Quick HUD (Shift+F2)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-4 3 3 4-6"/></svg></button>
+              <button id="hudBtn" type="button" aria-label="Quick Control (Shift+F2)" title="Quick Control (Shift+F2)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-4 3 3 4-6"/></svg></button>
             </nav>
             <div class="oa-main">
               <section class="oa-page on" data-page="perf">
-                <div class="oa-dev">
-                  <h4>Victus by HP Gaming Laptop 16-r0xxx</h4>
-                  <dt>CPU</dt><dd>Intel Core i5-13500H &middot; 16 Threads</dd>
-                  <dt>GPU</dt><dd>NVIDIA GeForce RTX 4050 Laptop GPU &middot; 6 GB VRAM</dd>
-                  <dt>RAM</dt><dd>16 GB DDR5</dd>
-                </div>
                 <div class="oa-top">
                   <div><div class="oa-h">Performance</div><div class="oa-sub">BIOS platform profiles and fan control via hp-wmi.</div></div>
                   <span class="oa-badge">Daemon</span>
                 </div>
-                <div class="oa-label" style="margin-top:0">Performance modes</div>
+                <div class="oa-label">Performance modes</div>
                 <div class="oa-grid g3">
                   <button class="oa-opt" type="button" data-g="mode" data-v="eco" style="--c:#3ddc97"><span class="d"></span><span><b>Eco</b><small>Low power</small></span></button>
                   <button class="oa-opt on" type="button" data-g="mode" data-v="balanced" style="--c:#62b0ff"><span class="d"></span><span><b>Balanced</b><small>Default</small></span></button>
@@ -210,20 +266,20 @@
                 <div class="oa-stats">
                   <div class="oa-card">
                     <h5><span>CPU</span><em id="cT">43&deg;C</em></h5>
-                    <div class="oa-sm"><span>TEMP</span><span>LOAD</span></div>
+                    <div class="oa-sm"><span>Temp</span><span>Load</span></div>
                     <div class="oa-meter"><i id="cBar" style="--c:#ff4d6d"></i></div>
                     <div class="oa-sm"><span></span><span id="cL">6%</span></div>
-                    <div class="oa-pair"><div><span>PWR</span><b id="cP">8.8W</b></div><div><span>FAN</span><b id="cF">2400 RPM</b></div></div>
+                    <div class="oa-pair"><div><span>Power</span><b id="cP">8.8W</b></div><div><span>Fan</span><b id="cF">2400 RPM</b></div></div>
                   </div>
                   <div class="oa-card">
                     <h5><span>GPU</span><em id="gT">36&deg;C</em></h5>
-                    <div class="oa-sm"><span>TEMP</span><span>LOAD</span></div>
+                    <div class="oa-sm"><span>Temp</span><span>Load</span></div>
                     <div class="oa-meter"><i id="gBar" style="--c:#3b9eff"></i></div>
                     <div class="oa-sm"><span></span><span id="gL">0%</span></div>
-                    <div class="oa-pair"><div><span>PWR</span><b id="gP">3.7W</b></div><div><span>FAN</span><b id="gF">2400 RPM</b></div></div>
+                    <div class="oa-pair"><div><span>Power</span><b id="gP">3.7W</b></div><div><span>Fan</span><b id="gF">2400 RPM</b></div></div>
                   </div>
                   <div class="oa-card">
-                    <h5><span>System</span></h5>
+                    <h5><span>Device Status</span></h5>
                     <div class="oa-sm"><span>RAM</span><span>16 GB</span></div>
                     <div class="oa-meter"><i id="ramBar" style="--c:#a855f7"></i></div>
                     <div class="oa-sm"><span></span><span id="ramT">8.2 / 15.3 GB</span></div>
@@ -235,20 +291,20 @@
               </section>
 
               <section class="oa-page" data-page="power">
-                <div class="oa-h">Advanced Power</div>
-                <div class="oa-sub">Intel RAPL / Ryzen SMU power limits and TCC offset.</div>
-                <div class="oa-label" style="margin-top:0">Power limits (Intel RAPL / MSR)</div>
+                <div class="oa-h">Power &amp; Battery</div>
+                <div class="oa-sub">Intel RAPL / Ryzen SMU limits, TCC offset, and HP WMI battery charge care.</div>
+                <div class="oa-label">Power limits (Intel RAPL / MSR)</div>
                 <div class="oa-list">
                   <div class="oa-row">
-                    <div><b>PL1 &mdash; Long Duration Power Limit</b><small>Base: 45W | Range: 25W - 75W</small></div>
+                    <div><b>PL1 &mdash; Long Duration Power Limit</b><small>Base: 45W &middot; Range: 25W–75W</small></div>
                     <div class="oa-ctl"><input class="oa-range" type="range" min="25" max="75" value="45" data-s="pl1"><output data-o="pl1"></output></div>
                   </div>
                   <div class="oa-row">
-                    <div><b>PL2 &mdash; Short Duration Turbo Limit</b><small>Base: 95W | Range: 45W - 115W</small></div>
+                    <div><b>PL2 &mdash; Short Duration Turbo Limit</b><small>Base: 95W &middot; Range: 45W–115W</small></div>
                     <div class="oa-ctl"><input class="oa-range" type="range" min="45" max="115" value="56" data-s="pl2"><output data-o="pl2"></output></div>
                   </div>
                   <div class="oa-row">
-                    <div><b>TCC Offset</b><small>Peak CPU temp: 100&deg;C - offset</small></div>
+                    <div><b>TCC Offset</b><small>Peak CPU temp: 100&deg;C &minus; offset</small></div>
                     <div class="oa-ctl"><input class="oa-range" type="range" min="0" max="30" value="0" data-s="tcc"><output data-o="tcc" style="min-width:140px"></output></div>
                   </div>
                 </div>
@@ -260,11 +316,11 @@
 
               <section class="oa-page" data-page="gpu">
                 <div class="oa-h">Graphics Switcher</div>
-                <div class="oa-sub">Firmware MUX mode (takes effect after reboot).</div>
+                <div class="oa-sub">Hardware-gated BIOS MUX modes (takes effect after reboot) and PRIME offload.</div>
                 <div class="oa-grid g3">
                   <button class="oa-opt tall on" type="button" data-g="gpu" data-v="hybrid" style="--c:#62b0ff"><span class="hd"><span class="d"></span><span><b>Hybrid</b><small>MSHybrid</small></span></span><p>iGPU drives the internal display; dGPU wakes on demand.</p></button>
                   <button class="oa-opt tall" type="button" data-g="gpu" data-v="discrete" style="--c:#ff4d6d"><span class="hd"><span class="d"></span><span><b>Discrete</b><small>Direct dGPU</small></span></span><p>Routes eDP-1 directly to the NVIDIA GPU.</p></button>
-                  <button class="oa-opt tall" type="button" data-g="gpu" data-v="advanced" style="--c:#b57bff"><span class="hd"><span class="d"></span><span><b>Advanced</b><small>Dynamic MUX</small></span></span><p>Dynamic Optimus switching on supported models.</p></button>
+                  <button class="oa-opt tall" type="button" data-g="gpu" data-v="advanced" style="--c:#b57bff"><span class="hd"><span class="d"></span><span><b>Advanced</b><small>Dynamic MUX</small></span></span><p>Dynamic Optimus switching on supported firmware.</p></button>
                 </div>
                 <div class="oa-list oa-info">
                   <div class="oa-row"><div><small>eDP-1 1920x1080 @ 144Hz</small></div><div style="text-align:right"><span class="oa-pill" id="gpuRoute">eDP-1 &rarr; Intel Integrated Graphics (Hybrid)</span></div></div>
@@ -274,7 +330,7 @@
 
               <section class="oa-page" data-page="rgb">
                 <div class="oa-h">RGB Studio</div>
-                <div class="oa-sub">4-zone WMI and per-key HID LampArray keyboard lighting.</div>
+                <div class="oa-sub">4-zone WMI, single-zone Victus, and per-key HID LampArray / Primax lighting.</div>
                 <div class="oa-list" style="margin-top:0">
                   <div class="oa-row"><div><b>Effect</b></div>
                     <select class="oa-select" id="rgbEffect"><option value="static">Static</option><option value="breathing">Breathing</option><option value="wave">Wave</option><option value="cycle" selected>Color Cycle</option></select>
@@ -288,11 +344,21 @@
               </section>
             </div>
           </div>
+
           <div class="oa-hud" id="oaHud" hidden>
-            <h6>QUICK HUD &middot; SHIFT+F2</h6>
-            <p id="hudLine"></p>
-            <div><button type="button" id="hudMode">Mode &#9656;</button><button type="button" id="hudFan">Fan &#9656;</button></div>
+            <div class="oa-hud-bar">
+              <span>OMEN Quick Control</span>
+              <kbd>Shift+F2</kbd>
+            </div>
+            <div class="oa-hud-body">
+              <p id="hudLine"></p>
+              <div class="oa-hud-btns">
+                <button type="button" id="hudMode">Mode</button>
+                <button type="button" id="hudFan">Fan</button>
+              </div>
+            </div>
           </div>
+
           <div class="oa-toast" id="oaToast" role="status"></div>
         </div>
         <p class="demo-hint" data-i18n="demo.hint"></p>
@@ -302,39 +368,50 @@
 
   <!-- INSTALL & WINDOWS ALTERNATIVES -->
   <section id="install" class="sec">
-    <div class="wrap">
-      <h2 data-i18n="sec.install">Kurulum</h2>
-      <p class="sec-desc" data-i18n="install.desc"></p>
+    <div class="wrap install-split">
+      <div>
+        <h2 data-i18n="sec.install">Kurulum</h2>
+        <p class="sec-desc" data-i18n="install.desc"></p>
 
-      <div class="cmd-group">
-        <div>
-          <div class="cmd-lbl" data-i18n="install.stable">Kararlı sürüm (v2.3.0)</div>
-          <div class="cmd-box" style="margin-bottom:0">
-            <code><span class="prompt">$</span>curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash</code>
-            <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash">Copy</button>
+        <div class="cmd-group">
+          <div>
+            <div class="cmd-lbl" data-i18n="install.stable">Kararlı sürüm (v2.4.3)</div>
+            <div class="cmd-box">
+              <code><span class="prompt">$</span>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable</code>
+              <button class="copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable">Copy</button>
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="cmd-lbl" data-i18n="install.canary">Geliştirme dalı (main / --canary)</div>
-          <div class="cmd-box" style="margin-bottom:0">
-            <code><span class="prompt">$</span>curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash -s -- --canary</code>
-            <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | bash -s -- --canary">Copy</button>
+          <div>
+            <div class="cmd-lbl" data-i18n="install.canary">Geliştirme dalı (main / --canary)</div>
+            <div class="cmd-box">
+              <code><span class="prompt">$</span>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary</code>
+              <button class="copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary">Copy</button>
+            </div>
+          </div>
+          <div>
+            <div class="cmd-lbl">NixOS (Flakes)</div>
+            <div class="cmd-box">
+              <code><span class="prompt">$</span>nix profile install github:yunusemreyl/omen-space</code>
+              <button class="copy-btn" type="button" data-copy="nix profile install github:yunusemreyl/omen-space">Copy</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <h2 style="margin-top:36px" data-i18n="sec.windows">Windows kullanıyorsanız</h2>
-      <p class="sec-desc" style="margin-bottom:14px" data-i18n="win.desc"></p>
-      <ul class="alt-list">
-        <li>
-          <div><strong>Ohman</strong><span data-i18n="win.ohman"></span></div>
-          <a href="https://github.com/P4R1H/ohman" target="_blank" rel="noopener">github.com/P4R1H/ohman</a>
-        </li>
-        <li>
-          <div><strong>OmenCore</strong><span data-i18n="win.omencore"></span></div>
-          <a href="https://github.com/theantipopau/omencore" target="_blank" rel="noopener">github.com/theantipopau/omencore</a>
-        </li>
-      </ul>
+      <aside class="win-box">
+        <h2 data-i18n="sec.windows">Windows kullanıyorsanız</h2>
+        <p class="sec-desc sec-desc-tight" data-i18n="win.desc"></p>
+        <ul class="alt-list">
+          <li>
+            <div><strong>Ohman</strong><span data-i18n="win.ohman"></span></div>
+            <a href="https://github.com/P4R1H/ohman" target="_blank" rel="noopener">github.com/P4R1H/ohman</a>
+          </li>
+          <li>
+            <div><strong>OmenCore</strong><span data-i18n="win.omencore"></span></div>
+            <a href="https://github.com/theantipopau/omencore" target="_blank" rel="noopener">github.com/theantipopau/omencore</a>
+          </li>
+        </ul>
+      </aside>
     </div>
   </section>
 </main>
@@ -347,6 +424,7 @@
       <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/yunusemreyl/omen-space/releases" target="_blank" rel="noopener">Releases</a>
       <a href="install.html" data-i18n="nav.install">Kurulum</a>
+      <a href="mobile.html?view=mobile" data-i18n="view.mobile">Mobil</a>
     </div>
   </div>
 </footer>
