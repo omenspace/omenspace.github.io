@@ -3,178 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Install — OMEN Space</title>
-<meta name="description" content="Install OMEN Space v2.6.4 on Linux (Ubuntu, Debian, Fedora, Arch, CachyOS, Artix OpenRC, openSUSE, NixOS).">
-<meta name="theme-color" content="#0b0d11">
+<title>Install v2.8.1 — OMEN Space</title>
+<meta name="description" content="Install OMEN Space v2.8.1 on Ubuntu, Debian, Fedora, Arch, CachyOS, Artix OpenRC, openSUSE, and NixOS.">
+<meta name="theme-color" content="#050608">
 <link rel="icon" href="images/omenspace.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.dataset.theme=localStorage.getItem('omenspace-theme')||'dark'</script>
-<link rel="stylesheet" href="assets/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script>
+document.documentElement.dataset.theme = localStorage.getItem('omenspace-theme') || 'dark';
+</script>
+<link rel="stylesheet" href="assets/css/tokens-and-base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
 </head>
-<body data-keep-title="1">
+<body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap hdr-in">
-    <a class="brand" href="index.html">
-      <img src="images/omenspace.png" alt="OMEN Space" width="22" height="22">
-      <span>OMEN Space</span>
-      <span class="ver">v2.6.4</span>
-    </a>
-
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#features" data-i18n="nav.features">Özellikler</a>
-      <a href="index.html#demo" data-i18n="nav.demo">Demo</a>
-      <a href="install.html" aria-current="page" data-i18n="nav.install">Kurulum</a>
-      <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
-    </nav>
-
-    <div class="hdr-tools">
-      <div class="dd" id="lang-dropdown">
-        <button class="dd-t" id="lang-toggle" type="button" aria-expanded="false" aria-haspopup="true">
-          <span id="current-lang">TR</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="dd-m" role="menu">
-          <a href="#" role="menuitem" data-lang="tr">Türkçe</a>
-          <a href="#" role="menuitem" data-lang="en">English</a>
-          <a href="#" role="menuitem" data-lang="zh">中文</a>
-          <a href="#" role="menuitem" data-lang="hi">हिन्दी</a>
-          <a href="#" role="menuitem" data-lang="es">Español</a>
-          <a href="#" role="menuitem" data-lang="fr">Français</a>
-          <a href="#" role="menuitem" data-lang="ar">العربية</a>
+<div class="top-nav-wrap">
+  <header class="site-header">
+    <div class="hdr-in">
+      <a class="brand" href="index.html">
+        <img src="images/omenspace.png" alt="OMEN Space" width="28" height="28">
+        <span class="brand-name">OMEN Space</span>
+        <span class="ver-pill">v2.8.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#studio" data-i18n="navStudio">Canlı Stüdyo</a>
+        <a href="index.html#bento" data-i18n="navArch">Mimari</a>
+        <a href="index.html#boards" data-i18n="navBoards">106 Anakart</a>
+        <a href="install.html" aria-current="page" data-i18n="navInstall">Kurulum</a>
+        <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="hdr-tools">
+        <div class="dd" id="langDd">
+          <button class="dd-t" id="langBtn" type="button" aria-expanded="false" aria-haspopup="true"><span id="currentLang">TR</span></button>
+          <div class="dd-m" role="menu">
+            <button type="button" role="menuitem" data-lang="tr">Türkçe</button>
+            <button type="button" role="menuitem" data-lang="en">English</button>
+            <button type="button" role="menuitem" data-lang="es">Español</button>
+            <button type="button" role="menuitem" data-lang="zh">简体中文</button>
+            <button type="button" role="menuitem" data-lang="it">Italiano</button>
+          </div>
         </div>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">
+          <svg class="ic-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
       </div>
-      <button class="icon-btn tg" type="button" aria-label="Toggle theme">
-        <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
-        </svg>
-      </button>
-      <button id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
-  </div>
-</header>
-
-<div id="menu">
-  <a href="index.html" data-i18n="nav.home">Ana Sayfa</a>
-  <a href="index.html#features" data-i18n="nav.features">Özellikler</a>
-  <a href="index.html#demo" data-i18n="nav.demo">Demo</a>
-  <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
-  <div class="mob-tools">
-    <div class="pills">
-      <button type="button" data-lang="tr">TR</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-      <button type="button" data-lang="fr">FR</button>
-      <button type="button" data-lang="zh">ZH</button>
-      <button type="button" data-lang="hi">HI</button>
-      <button type="button" data-lang="ar">AR</button>
-    </div>
-    <button class="icon-btn tg" type="button" aria-label="Toggle theme">
-      <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-      <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
-      </svg>
-    </button>
-  </div>
+  </header>
 </div>
 
 <main id="main">
-  <section class="hero hero-compact">
+  <section class="hero">
     <div class="wrap">
-      <h1 data-i18n="sec.install">Kurulum</h1>
-      <p class="lead" data-i18n="install.desc"></p>
+      <span class="hero-kicker">OMEN Space v2.8.1 · Installation &amp; CLI Reference</span>
+      <h1 data-i18n="navInstall" style="margin-bottom:12px">Kurulum</h1>
+      <p class="hero-lead">Recommended single-line installer with automatic distro dependency resolution, DKMS build, Secure Boot MOK signing, and D-Bus / systemd setup.</p>
 
-      <div class="cmd-group">
-        <div>
-          <div class="cmd-lbl" data-i18n="install.stable">Kararlı sürüm (v2.6.4)</div>
-          <div class="cmd-box">
-            <code><span class="prompt">$</span>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable</code>
+      <div class="distro-grid">
+        <div class="cmd-deck">
+          <div class="cmd-tabs"><span class="mono" style="font-size:12px;padding:6px 10px">Stable Channel (v2.8.1)</span></div>
+          <div class="cmd-line">
+            <code>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable</code>
             <button class="copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --stable">Copy</button>
           </div>
         </div>
-
-        <div>
-          <div class="cmd-lbl" data-i18n="install.canary">Geliştirme dalı (main / --canary)</div>
-          <div class="cmd-box">
-            <code><span class="prompt">$</span>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary</code>
+        <div class="cmd-deck">
+          <div class="cmd-tabs"><span class="mono" style="font-size:12px;padding:6px 10px">Canary Channel (main branch)</span></div>
+          <div class="cmd-line">
+            <code>curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary</code>
             <button class="copy-btn" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/yunusemreyl/omen-space/main/install.sh | sudo bash -s -- --canary">Copy</button>
           </div>
         </div>
-
-        <div>
-          <div class="cmd-lbl">NixOS (Flakes)</div>
-          <div class="cmd-box">
-            <code><span class="prompt">$</span>nix profile install github:yunusemreyl/omen-space</code>
+        <div class="cmd-deck">
+          <div class="cmd-tabs"><span class="mono" style="font-size:12px;padding:6px 10px">NixOS Flakes (incl. iproute2 &amp; nftables)</span></div>
+          <div class="cmd-line">
+            <code>nix profile install github:yunusemreyl/omen-space</code>
             <button class="copy-btn" type="button" data-copy="nix profile install github:yunusemreyl/omen-space">Copy</button>
           </div>
         </div>
-
-        <div>
-          <div class="cmd-lbl" data-i18n="install.uninstall">Kaldırmak için</div>
-          <div class="cmd-box">
-            <code><span class="prompt">$</span>sudo ./setup.sh uninstall</code>
-            <button class="copy-btn" type="button" data-copy="sudo ./setup.sh uninstall">Copy</button>
+        <div class="cmd-deck">
+          <div class="cmd-tabs"><span class="mono" style="font-size:12px;padding:6px 10px">Arch / CachyOS PKGBUILD</span></div>
+          <div class="cmd-line">
+            <code>git clone https://github.com/yunusemreyl/omen-space.git &amp;&amp; cd omen-space &amp;&amp; makepkg -si</code>
+            <button class="copy-btn" type="button" data-copy="git clone https://github.com/yunusemreyl/omen-space.git && cd omen-space && makepkg -si">Copy</button>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="hero-links hero-links-tight">
-        <a href="https://github.com/yunusemreyl/omen-space/releases" target="_blank" rel="noopener" class="btn">Releases (v2.6.4)</a>
-        <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener" class="btn">GitHub</a>
-        <a href="index.html#demo" class="text-link" data-i18n="hero.demo">Tarayıcıda dene</a>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>omen-cli v2.8.1 Cheatsheet</h2>
+          <p class="sec-desc">Scriptable CLI commands covering profiles, MUX, fan curves, Network Booster, and settings backups.</p>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <h2 data-i18n="sec.compat">Desteklenen cihazlar ve dağıtımlar</h2>
-      <p class="sec-desc" data-i18n="compat.note"></p>
-      <dl class="spec-table">
-        <div class="spec-row"><dt data-i18n="compat.c3.k"></dt><dd data-i18n="compat.c3.v"></dd></div>
-        <div class="spec-row"><dt data-i18n="compat.c4.k"></dt><dd data-i18n="compat.c4.v"></dd></div>
-        <div class="spec-row"><dt data-i18n="compat.c5.k"></dt><dd data-i18n="compat.c5.v"></dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <h2 data-i18n="sec.windows">Windows kullanıyorsanız</h2>
-      <p class="sec-desc sec-desc-tight" data-i18n="win.desc"></p>
-      <ul class="alt-list">
-        <li>
-          <div><strong>Ohman</strong><span data-i18n="win.ohman"></span></div>
-          <a href="https://github.com/P4R1H/ohman" target="_blank" rel="noopener">github.com/P4R1H/ohman</a>
-        </li>
-        <li>
-          <div><strong>OmenCore</strong><span data-i18n="win.omencore"></span></div>
-          <a href="https://github.com/theantipopau/omencore" target="_blank" rel="noopener">github.com/theantipopau/omencore</a>
-        </li>
-      </ul>
+      <div class="bento-grid">
+        <div class="bento-tile span-6">
+          <span class="tile-kicker">POWER &amp; COOLING</span>
+          <div class="arch-detail">omen-cli system info
+omen-cli power set-profile performance
+omen-cli power system-sync on
+omen-cli power set-mux hybrid
+omen-cli fan auto | max | 75</div>
+        </div>
+        <div class="bento-tile span-6">
+          <span class="tile-kicker">NETWORK BOOSTER &amp; BACKUP (v2.8.1)</span>
+          <div class="arch-detail">omen-cli system network
+omen-cli system lag-reduction on
+omen-cli system game-priority on
+omen-cli game-run %command%
+omen-cli system export-settings ~/omen-backup.json</div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap foot-in">
-    <span data-i18n="footer.copy">GPL-3.0 Lisansı &middot; OMEN Space</span>
+    <span class="mono" style="font-size:13px;color:var(--ink-3)">GPL-3.0 License &middot; OMEN Space v2.8.1</span>
     <div class="foot-links">
-      <a href="https://yunusemreyl.github.io" target="_blank" rel="noopener">Yunus Emre Yılmaz</a>
+      <a href="index.html">Home</a>
       <a href="https://github.com/yunusemreyl/omen-space" target="_blank" rel="noopener">GitHub</a>
-      <a href="index.html">OMEN Space</a>
+      <a href="https://github.com/yunusemreyl/omen-space/releases/tag/v2.8.1" target="_blank" rel="noopener">v2.8.1 Release</a>
     </div>
   </div>
 </footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/site.js"></script>

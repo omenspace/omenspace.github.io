@@ -1,0 +1,140 @@
+/* OMEN Space v2.8.1 — Design Tokens & Base Instrumentation */
+
+:root {
+  --bg: #050608;
+  --bg-grid: rgba(148, 163, 184, 0.045);
+  --surface: #0a0d13;
+  --surface-2: #10151f;
+  --surface-3: #171e2c;
+  --line: #1f283a;
+  --line-strong: #31405c;
+  --ink: #f3f6fc;
+  --ink-2: #a0aec4;
+  --ink-3: #6c7c96;
+  --crimson: #ff234f;
+  --crimson-h: #ff476c;
+  --crimson-soft: rgba(255, 35, 79, 0.14);
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --cyan: #06b6d4;
+  --cyan-soft: rgba(6, 182, 212, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --code-bg: #07090e;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 7px;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --max: 1280px;
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fa;
+  --bg-grid: rgba(15, 23, 42, 0.045);
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --surface-3: #e2e8f1;
+  --line: #d4dce8;
+  --line-strong: #b0bdd1;
+  --ink: #0c121e;
+  --ink-2: #3b475c;
+  --ink-3: #5b6a82;
+  --crimson: #d81b43;
+  --crimson-h: #e11d48;
+  --crimson-soft: rgba(216, 27, 67, 0.10);
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.10);
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.10);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.10);
+  --code-bg: #0e131c;
+  --shadow: 0 20px 44px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% -6%, color-mix(in srgb, var(--crimson) 13%, transparent), transparent 42%),
+    radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--cyan) 9%, transparent), transparent 40%),
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  z-index: 300;
+  background: var(--crimson);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 14px;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
