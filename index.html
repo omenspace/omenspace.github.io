@@ -1,61 +1,50 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OMEN Space v2.8.1 — Linux Hardware Command Center for HP OMEN &amp; Victus</title>
-<meta name="description" content="HP OMEN ve Victus bilgisayarlar için açık kaynaklı Linux çekirdek sürücüsü (hp-wmi / hp-omen-extra), ~3 MB Rust servisi, GTK4/Libadwaita arayüzü ve Network Booster (v2.8.1).">
-<meta name="theme-color" content="#050608">
-<link rel="icon" href="images/omenspace.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<script>
-document.documentElement.dataset.theme = localStorage.getItem('omenspace-theme') || 'dark';
-</script>
-<link rel="stylesheet" href="assets/css/tokens-and-base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/studio.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMEN Space — Linux Hardware Control Center for HP OMEN &amp; Victus</title>
+  <meta name="description" content="Open-source Rust daemon, GTK4 + Libadwaita desktop app, CLI, and DKMS kernel drivers for HP OMEN, Victus, and Transcend laptops on Linux.">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="images/omenspace.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var theme = localStorage.getItem('omenspace-theme') || 'dark';
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
 
-<a class="skip-link" href="#studio" data-i18n="skip">İçeriğe geç</a>
-
-<div class="top-nav-wrap">
   <header class="site-header">
-    <div class="hdr-in">
+    <div class="container header-inner">
       <a class="brand" href="#top">
-        <img src="images/omenspace.png" alt="OMEN Space" width="28" height="28">
-        <span class="brand-name">OMEN Space</span>
-        <span class="ver-pill">v2.8.1</span>
+        <img src="images/omenspace.png" alt="" width="26" height="26">
+        <span>OMEN Space</span>
+        <span class="brand-ver">v2.8.1</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#studio" data-i18n="navStudio">Canlı Stüdyo</a>
-        <a href="#bento" data-i18n="navArch">Mimari</a>
-        <a href="#boards" data-i18n="navBoards">106 Anakart</a>
-        <a href="install.html" data-i18n="navInstall">Kurulum</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#boards" data-i18n="navBoards">Hardware</a>
+        <a href="install.html" data-i18n="navInstall">Install</a>
         <a href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
-      <div class="hdr-tools">
-        <div class="dd" id="langDd">
-          <button class="dd-t" id="langBtn" type="button" aria-expanded="false" aria-haspopup="true">
-            <span id="currentLang">TR</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="dd-m" role="menu">
-            <button type="button" role="menuitem" data-lang="tr">Türkçe</button>
-            <button type="button" role="menuitem" data-lang="en">English</button>
-            <button type="button" role="menuitem" data-lang="es">Español</button>
-            <button type="button" role="menuitem" data-lang="zh">简体中文</button>
-            <button type="button" role="menuitem" data-lang="it">Italiano</button>
-          </div>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-set-lang="tr" aria-pressed="false">TR</button>
         </div>
 
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">
-          <svg class="ic-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
         </button>
 
         <button class="icon-btn burger-btn" id="burgerBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -64,299 +53,248 @@ document.documentElement.dataset.theme = localStorage.getItem('omenspace-theme')
       </div>
     </div>
 
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
-      <a href="#studio" data-i18n="navStudio">Canlı Stüdyo</a>
-      <a href="#bento" data-i18n="navArch">Mimari</a>
-      <a href="#boards" data-i18n="navBoards">106 Anakart</a>
-      <a href="install.html" data-i18n="navInstall">Kurulum</a>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#boards" data-i18n="navBoards">Hardware</a>
+      <a href="install.html" data-i18n="navInstall">Install</a>
       <a href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
-</div>
 
-<main id="top">
-  <!-- COMMAND DECK HERO -->
-  <section class="hero">
-    <div class="wrap hero-deck">
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-intro">
+          <span class="eyebrow" data-i18n="eyebrow">Open-source · GPL-3.0 · Native Rust &amp; GTK4</span>
+          <h1 data-i18n="heroTitle">Hardware control for HP OMEN &amp; Victus on Linux.</h1>
+          <p class="lead" data-i18n="heroLead">
+            OMEN Space replaces heavy background utilities with a ~3 MB Rust daemon, a native Libadwaita desktop app, and patched DKMS kernel drivers for thermal profiles, fan curves, MUX switching, power limits, and RGB lighting.
+          </p>
+        </div>
+
+        <div class="cmd-card" aria-label="Quick installation command">
+          <div class="cmd-tabs" role="tablist">
+            <button class="cmd-tab" type="button" role="tab" aria-selected="true" data-cmd="curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --stable" data-i18n="tabStable">Stable (v2.8.1)</button>
+            <button class="cmd-tab" type="button" role="tab" aria-selected="false" data-cmd="curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --canary" data-i18n="tabCanary">Canary (main)</button>
+            <button class="cmd-tab" type="button" role="tab" aria-selected="false" data-cmd="nix profile install github:omenspace/omen-space" data-i18n="tabNix">NixOS Flake</button>
+          </div>
+          <div class="cmd-body">
+            <pre class="cmd-code"><span class="cmd-prompt">$</span><code id="heroCmdText">curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --stable</code></pre>
+            <button class="copy-btn" id="heroCopyBtn" type="button" data-copy-target="heroCmdText" data-i18n="copy">Copy</button>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="install.html" data-i18n="ctaInstall">Installation Guide</a>
+          <a class="btn btn-secondary" href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener" data-i18n="ctaGithub">View on GitHub</a>
+        </div>
+
+        <div class="showcase">
+          <div class="showcase-bar" role="tablist" aria-label="Application screenshots">
+            <button class="seg-btn" type="button" role="tab" aria-selected="true" data-shot="images/perf.png" data-caption-key="capPerf" data-i18n="shotPerf">Performance</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-shot="images/monitor.png" data-caption-key="capMonitor" data-i18n="shotMonitor">System Monitor</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-shot="images/undervolt.png" data-caption-key="capPower" data-i18n="shotPower">Power &amp; Battery</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-shot="images/mux.png" data-caption-key="capMux" data-i18n="shotMux">Graphics MUX</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-shot="images/keyboard.png" data-caption-key="capRgb" data-i18n="shotRgb">RGB Studio</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-shot="images/overlay.png" data-caption-key="capOverlay" data-i18n="shotOverlay">Quick HUD</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-shot="images/cli.png" data-caption-key="capCli" data-i18n="shotCli">CLI</button>
+          </div>
+
+          <figure class="shot-frame">
+            <img id="showcaseImg" src="images/perf.png" alt="OMEN Space Performance and Fan Control screen" loading="eager">
+          </figure>
+          <p class="shot-caption" id="showcaseCaption" data-i18n="capPerf">Performance modes, smart Auto/Max/Custom fan curves, and live CPU/GPU/RAM/NVMe telemetry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="featEyebrow">Capabilities</span>
+          <h2 data-i18n="featTitle">Built for real hardware, not assumptions.</h2>
+          <p class="lead" data-i18n="featLead">Every module validates board capabilities through BIOS/WMI before writing to EC registers, MSRs, or GPU power interfaces.</p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </span>
+            <h3 data-i18n="cap1Title">Performance &amp; Cooling</h3>
+            <p data-i18n="cap1Body">Eco, Balanced, and Performance thermal profiles alongside independent CPU and GPU multi-point fan curves, EC delegation, and dust-cleaning mode.</p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 12h6"/></svg>
+            </span>
+            <h3 data-i18n="cap2Title">Power, Undervolt &amp; Battery</h3>
+            <p data-i18n="cap2Body">Hysteresis battery charge limiter (stop/start thresholds + one-shot 100%), Intel RAPL PL1/PL2 limits, TCC offset, MSR undervolting, and AMD SMU tuning.</p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </span>
+            <h3 data-i18n="cap3Title">Graphics MUX &amp; D3cold Guard</h3>
+            <p data-i18n="cap3Body">BIOS-verified Hybrid, Discrete, Advanced Optimus, and Integrated switching with passive D3cold awareness so telemetry never wakes a sleeping dGPU.</p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            </span>
+            <h3 data-i18n="cap4Title">System Monitor &amp; Network Booster</h3>
+            <p data-i18n="cap4Body">60-second CPU/GPU power, temperature, and load charts plus opt-in CAKE bufferbloat reduction, DSCP game priority, Dual Force, and per-app bandwidth caps.</p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+            </span>
+            <h3 data-i18n="cap5Title">RGB Studio</h3>
+            <p data-i18n="cap5Body">Supports 4-Zone OMEN, Single-Zone Victus, chassis Lightbars, and Darfon/Primax per-key HID keyboards with automatic OS layout detection.</p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <h3 data-i18n="cap6Title">Split-Privilege Architecture</h3>
+            <p data-i18n="cap6Body">Unprivileged GUI, tray, overlay, and CLI communicate over D-Bus with Polkit authorization while the root daemon clamps every hardware value.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-label="Project metrics">
+      <div class="container">
+        <div class="facts-grid">
+          <div class="fact-item">
+            <div class="fact-val">~3 MB</div>
+            <div class="fact-label" data-i18n="fact1">Native Rust background daemon</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-val">106 / 92</div>
+            <div class="fact-label" data-i18n="fact2">Supported models / verified boards</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-val">5 Distros</div>
+            <div class="fact-label" data-i18n="fact3">Debian, Fedora, Arch, openSUSE, NixOS</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-val">GPL-3.0</div>
+            <div class="fact-label" data-i18n="fact4">Auditable open-source codebase</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boards">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="boardsEyebrow">Compatibility Matrix</span>
+          <h2 data-i18n="boardsTitle">Supported Laptops &amp; Board IDs</h2>
+          <p class="lead" data-i18n="boardsLead">Search by DMI Board ID or model name to see which features are supported on your HP OMEN, Victus, or Transcend laptop.</p>
+        </div>
+
+        <div class="boards-controls">
+          <input class="search-input" id="boardSearch" type="search" placeholder="Search board ID (e.g. 8D42, 8F21) or model..." data-i18n-placeholder="searchPh" aria-label="Search supported boards">
+
+          <div class="filter-group">
+            <button class="pill-filter" type="button" data-family="all" aria-pressed="true" data-i18n="famAll">All</button>
+            <button class="pill-filter" type="button" data-family="OMEN16" aria-pressed="false">OMEN 16</button>
+            <button class="pill-filter" type="button" data-family="OMEN17" aria-pressed="false">OMEN 17</button>
+            <button class="pill-filter" type="button" data-family="Victus" aria-pressed="false">Victus</button>
+            <button class="pill-filter" type="button" data-family="Legacy" aria-pressed="false" data-i18n="famLegacy">Legacy</button>
+
+            <label class="check-label">
+              <input type="checkbox" id="verifiedOnly">
+              <span data-i18n="verifiedOnly">Verified only</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="boards-table">
+            <thead>
+              <tr>
+                <th data-i18n="colId">Board ID</th>
+                <th data-i18n="colModel">Model</th>
+                <th data-i18n="colYear">Year</th>
+                <th data-i18n="colStatus">Status</th>
+                <th data-i18n="colCaps">Capabilities</th>
+              </tr>
+            </thead>
+            <tbody id="boardsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="boards-footer">
+          <div class="boards-meta">
+            <span id="boardsCount"></span> ·
+            <span data-i18n="boardIdHint">Find yours:</span>
+            <code>cat /sys/class/dmi/id/board_name</code> ·
+            <a class="link-inline" href="https://github.com/omenspace/omen-space/issues/new/choose" target="_blank" rel="noopener" data-i18n="submitBoard">Submit a board</a>
+          </div>
+          <button class="btn btn-secondary" id="toggleAllBoards" type="button" data-i18n="showAll">Show all models</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">omenspace</span>
+          <h2 data-i18n="ecoTitle">Part of the OMEN Space organization.</h2>
+        </div>
+
+        <div class="eco-grid">
+          <a class="eco-card" href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener">
+            <div>
+              <h3>omen-space</h3>
+              <p data-i18n="ecoLinux">Native Linux daemon, GTK4 GUI, CLI, Quick HUD overlay, and DKMS kernel drivers.</p>
+            </div>
+            <span class="eco-link">omenspace/omen-space →</span>
+          </a>
+
+          <a class="eco-card" href="https://github.com/omenspace/omen-space-windows" target="_blank" rel="noopener">
+            <div>
+              <h3>omen-space-windows</h3>
+              <p data-i18n="ecoWin">Lightweight hardware-level fan and RGB lighting controller for Windows 10/11.</p>
+            </div>
+            <span class="eco-link">omenspace/omen-space-windows →</span>
+          </a>
+
+          <a class="eco-card" href="https://github.com/omenspace/omen-space/discussions" target="_blank" rel="noopener">
+            <div>
+              <h3 data-i18n="ecoCommTitle">Community &amp; Security</h3>
+              <p data-i18n="ecoComm">Release notes, hardware discussions, contributing guide, and private security advisories.</p>
+            </div>
+            <span class="eco-link">Discussions &amp; Docs →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div>
-        <span class="hero-kicker" data-i18n="kicker">v2.8.1 Yayınlandı · D3cold Korumalı Hibrit Mimari · 106 Model</span>
-        <h1 data-i18n="heroTitle">HP OMEN ve Victus için yerel Rust donanım komuta merkezi.</h1>
-        <p class="hero-lead" data-i18n="heroLead"></p>
-
-        <div class="hero-ribbon">
-          <span class="stat-chip"><b>~3 MB</b> Rust Daemon</span>
-          <span class="stat-chip"><b>106</b> Models · <b>92</b> Verified</span>
-          <span class="stat-chip"><b>CAKE + DSCP CS4</b> Network Booster</span>
-          <span class="stat-chip"><b>D3cold</b> Safe Guard</span>
-          <span class="stat-chip"><b>GPL-3.0</b></span>
-        </div>
-
-        <div class="cmd-deck">
-          <div class="cmd-tabs">
-            <button type="button" class="cmd-tab on" data-cmd="curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --stable">Stable (v2.8.1)</button>
-            <button type="button" class="cmd-tab" data-cmd="curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --canary">Canary (main)</button>
-            <button type="button" class="cmd-tab" data-cmd="nix profile install github:omenspace/omen-space">NixOS Flake</button>
-            <button type="button" class="cmd-tab" data-cmd="makepkg -si">Arch PKGBUILD</button>
-          </div>
-          <div class="cmd-line">
-            <code><span class="prompt">$</span><span id="heroCmdText">curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --stable</span></code>
-            <button class="copy-btn" id="heroCmdCopy" type="button" data-copy="curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --stable">Copy</button>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#studio" class="btn btn-primary" data-i18n="heroCtaStudio">v2.8.1 Stüdyoyu Dene</a>
-          <a href="install.html" class="btn" data-i18n="heroCtaInstall">Kurulum Rehberi</a>
-          <a href="https://github.com/omenspace/omen-space/releases/tag/v2.8.1" target="_blank" rel="noopener" class="btn">Release v2.8.1</a>
-        </div>
+        <span data-i18n="disclaimer">OMEN Space is an independent open-source project (GPL-3.0) and is not affiliated with HP Inc.</span>
       </div>
-
-      <!-- SCREENSHOT STAGE -->
-      <div class="stage-card">
-        <div class="stage-top">
-          <span class="mono" style="font-size:12px;color:var(--ink-2)" data-i18n="stageScreensTitle">Gerçek Uygulama Ekranları (v2.8.1)</span>
-          <div class="stage-tabs" role="tablist" aria-label="Screenshots">
-            <button type="button" class="sc-tab on" data-shot="images/perf.png" data-alt="Performance & Cooling">Perf</button>
-            <button type="button" class="sc-tab" data-shot="images/monitor.png" data-alt="System Monitor">Monitor</button>
-            <button type="button" class="sc-tab" data-shot="images/undervolt.png" data-alt="Power & Battery">Power</button>
-            <button type="button" class="sc-tab" data-shot="images/mux.png" data-alt="Graphics Switcher MUX">MUX</button>
-            <button type="button" class="sc-tab" data-shot="images/keyboard.png" data-alt="RGB Studio">RGB</button>
-            <button type="button" class="sc-tab" data-shot="images/settings.png" data-alt="Settings Hub">Settings</button>
-            <button type="button" class="sc-tab" data-shot="images/overlay.png" data-alt="Quick HUD">HUD</button>
-          </div>
-        </div>
-        <div class="stage-frame">
-          <img id="stageImg" src="images/perf.png" alt="OMEN Space v2.8.1 Performance & Cooling">
-        </div>
+      <div class="footer-links">
+        <a href="https://github.com/omenspace" target="_blank" rel="noopener">GitHub Org</a>
+        <a href="https://github.com/omenspace/omen-space/releases" target="_blank" rel="noopener" data-i18n="releases">Releases</a>
+        <a href="https://github.com/omenspace/omen-space/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+        <a href="https://github.com/omenspace/omen-space/security/advisories/new" target="_blank" rel="noopener" data-i18n="security">Security</a>
+        <a href="https://yunusemreyl.github.io" target="_blank" rel="noopener">Yunus Emre Yılmaz</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- LIVE BROWSER STUDIO (v2.8.1) -->
-  <section id="studio" class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="secStudio">OMEN Space v2.8.1 Etkileşimli Tarayıcı Stüdyosu</h2>
-          <p class="sec-desc" data-i18n="secStudioDesc"></p>
-        </div>
-        <button type="button" id="hudTriggerBtn" class="btn">Quick HUD (Shift+F2)</button>
-      </div>
-
-      <div class="studio-shell">
-        <div class="os-titlebar">
-          <div class="os-titlebar-left">
-            <img src="images/omenspace.png" alt="" width="20" height="20">
-            <span>OMEN Space</span>
-            <span class="ver-pill">v2.8.1</span>
-          </div>
-          <span class="mono" style="font-size:12px;color:var(--ink-3)">org.hp.omen · Interactive UI Preview</span>
-        </div>
-
-        <div class="os-body">
-          <nav class="os-sidebar" aria-label="Studio navigation">
-            <button type="button" class="os-nav-btn on" data-ostab="perf">Performance</button>
-            <button type="button" class="os-nav-btn" data-ostab="mon">System Monitor</button>
-            <button type="button" class="os-nav-btn" data-ostab="power">Power &amp; Battery</button>
-            <button type="button" class="os-nav-btn" data-ostab="mux">Graphics Switcher</button>
-            <button type="button" class="os-nav-btn" data-ostab="rgb">RGB Studio</button>
-          </nav>
-          <div class="os-main">
-            <div id="osMain" class="os-page-wrap"></div>
-            <div id="osDock" class="os-dock"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BENTO ARCHITECTURE & v2.8.1 HIGHLIGHTS -->
-  <section id="bento" class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="secBento">v2.8.1 Çekirdek ve Sistem Mimarisi</h2>
-          <p class="sec-desc" data-i18n="secBentoDesc"></p>
-        </div>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-tile span-7">
-          <span class="tile-kicker">SPLIT-PRIVILEGE D-BUS ARCHITECTURE</span>
-          <h3>Interactive Security &amp; Hardware Boundary</h3>
-          <div class="arch-layers">
-            <button type="button" class="arch-node on" data-arch="ui"><span>1. Unprivileged User Session (omen-gui · overlay · tray · cli)</span><span class="tag tag-ok">No Root</span></button>
-            <button type="button" class="arch-node" data-arch="dbus"><span>2. PolicyKit &amp; System D-Bus (org.hp.omen.*)</span><span class="tag tag-cyan">Allowlist</span></button>
-            <button type="button" class="arch-node" data-arch="daemon"><span>3. omen-space-daemon (~3 MB Rust Service)</span><span class="tag tag-amber">Bounded</span></button>
-            <button type="button" class="arch-node" data-arch="kernel"><span>4. hp-wmi &amp; hp-omen-extra DKMS + MSR / HID</span><span class="tag tag-muted">Kernel</span></button>
-          </div>
-          <div id="archDetail" class="arch-detail">GTK4 + Libadwaita (omen-gui, omen-overlay, omen-tray, omen-cli) runs 100% unprivileged. Hybrid setups auto-set GSK_RENDERER=gl to prevent Vulkan wakes on D3cold dGPUs.</div>
-        </article>
-
-        <article class="bento-tile span-5">
-          <span class="tile-kicker">LINUX NETWORK BOOSTER (v2.8.0+)</span>
-          <h3>CAKE + IFB vs Raw FIFO Bufferbloat</h3>
-          <p>Isolated <code>inet omen_space</code> nftables DSCP CS4 prioritization paired with <code>omen-ifb0</code> CAKE qdisc shaping and automatic Steam / GameMode detection.</p>
-          <div class="queue-compare">
-            <div class="q-row">
-              <div class="board-top"><span class="mono" style="font-size:12px">Unshaped FIFO Under Load</span><span class="tag tag-amber">+110 ms Spike</span></div>
-              <div class="q-bar"><i style="width:92%;background:var(--amber)"></i></div>
-            </div>
-            <div class="q-row">
-              <div class="board-top"><span class="mono" style="font-size:12px">OMEN CAKE diffserv4 + CS4</span><span class="tag tag-ok">Steady Flow</span></div>
-              <div class="q-bar"><i style="width:18%;background:var(--emerald)"></i></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="bento-tile span-4">
-          <span class="tile-kicker">HYBRID DGPU PROTECTION (v2.8.1)</span>
-          <h3>Zero-Wakeup D3cold Telemetry</h3>
-          <p>Checks sysfs <code>runtime_status</code> and suspended DRM connectors before touching NVML or GPU hwmon, resolves static VRAM/model IDs passively via PCI sysfs, and sets <code>GSK_RENDERER=gl</code>.</p>
-        </article>
-
-        <article class="bento-tile span-4">
-          <span class="tile-kicker">RGB SUBSYSTEM &amp; AUTO LAYOUT</span>
-          <h3>/sys/class/leds + HID LampArray</h3>
-          <p>Uses upstream-style <code>led-class-multicolor</code> nodes alongside Darfon &amp; Primax <code>0xFF13</code> McuSDK2 HID backends, plus automatic Wayland/X11 layout detection (<code>EN/DE/TR-Q/IT/ES</code>).</p>
-        </article>
-
-        <article class="bento-tile span-4">
-          <span class="tile-kicker">POWER SAFETY &amp; CHARGE LIMITER</span>
-          <h3>0W PL1 Recovery &amp; WMI 0x2B</h3>
-          <p>Monitors Intel MSR <code>0x610</code> &amp; MMIO domains to recover 400 MHz firmware throttles automatically while enforcing hysteresis battery limits with shutdown hold safety.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHASSIS GALLERY -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="secHw">Desteklenen Donanım Aileleri</h2>
-          <p class="sec-desc" data-i18n="secHwDesc"></p>
-        </div>
-      </div>
-
-      <div class="hw-grid">
-        <figure class="hw-card">
-          <div class="hw-thumb"><img src="images/omen_laptop.png" alt="HP OMEN Laptop" loading="lazy"></div>
-          <figcaption class="hw-meta"><strong>OMEN 15 / 16 / 17 &amp; MAX 16</strong><span>Dual Fan · MUX · 4-Zone / Per-Key</span></figcaption>
-        </figure>
-        <figure class="hw-card">
-          <div class="hw-thumb"><img src="images/victus_laptop.png" alt="HP Victus Laptop" loading="lazy"></div>
-          <figcaption class="hw-meta"><strong>Victus 15 / 16</strong><span>Thermal Profiles · WMI 0x2B · RGB</span></figcaption>
-        </figure>
-        <figure class="hw-card">
-          <div class="hw-thumb"><img src="images/transcend14.png" alt="HP OMEN Transcend 14" loading="lazy"></div>
-          <figcaption class="hw-meta"><strong>OMEN Transcend 14</strong><span>RAPL Power · LampArray · MUX</span></figcaption>
-        </figure>
-        <figure class="hw-card">
-          <div class="hw-thumb"><img src="images/omen35l.png" alt="HP OMEN Desktop" loading="lazy"></div>
-          <figcaption class="hw-meta"><strong>OMEN 35L / 45L Desktop</strong><span>Chassis RGB · Fan Curves · Telemetry</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 106-BOARD DATABASE EXPLORER -->
-  <section id="boards" class="sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="secBoards">Anakart Veritabanı Tarayıcısı (106 Model · 92 Doğrulanmış)</h2>
-          <p class="sec-desc" data-i18n="secBoardsDesc"></p>
-        </div>
-        <div class="cmd-line" style="border-radius:10px;padding:6px 10px">
-          <code style="font-size:12px">cat /sys/devices/virtual/dmi/id/board_name</code>
-          <button type="button" class="copy-btn" data-copy="cat /sys/devices/virtual/dmi/id/board_name">Copy</button>
-        </div>
-      </div>
-
-      <div class="explorer-toolbar">
-        <input id="boardSearch" class="search-input" type="search" data-i18n-ph="searchPlaceholder" placeholder="Anakart ID veya model ara (örn. 8D88, Victus, 8F21)...">
-        <div class="pill-row">
-          <button type="button" class="filter-pill on" data-bfilter="all" data-i18n="fAll">Tümü</button>
-          <button type="button" class="filter-pill" data-bfilter="verified" data-i18n="fVerified">Doğrulanmış</button>
-          <button type="button" class="filter-pill" data-bfilter="omen-max">OMEN MAX</button>
-          <button type="button" class="filter-pill" data-bfilter="victus">Victus</button>
-          <button type="button" class="filter-pill" data-bfilter="transcend">Transcend</button>
-        </div>
-        <span id="boardsCount" class="mono" style="font-size:12.5px;color:var(--ink-3)"></span>
-      </div>
-
-      <div id="boardsGrid" class="boards-grid"></div>
-      <div style="margin-top:16px;text-align:center">
-        <button id="boardsMoreBtn" type="button" class="btn" data-i18n="showMore">Daha Fazla Göster</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSTALL & WINDOWS ALTERNATIVES -->
-  <section id="install" class="sec">
-    <div class="wrap install-split">
-      <div class="bento-tile">
-        <span class="tile-kicker">MULTI-DISTRO INSTALLATION</span>
-        <h2 data-i18n="secInstall">Hızlı Kurulum &amp; Windows Alternatifleri</h2>
-        <p>Ubuntu, Debian, Fedora, Arch / CachyOS, Artix OpenRC, openSUSE ve NixOS Flakes üzerinde Secure Boot MOK imzalama desteğiyle çalışır.</p>
-        <div class="hero-actions">
-          <a href="install.html" class="btn btn-primary" data-i18n="navInstall">Kurulum</a>
-          <a href="https://github.com/omenspace/omen-space/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="btn">CHANGELOG (v2.8.1)</a>
-        </div>
-      </div>
-
-      <aside class="bento-tile">
-        <span class="tile-kicker">WINDOWS ECOSYSTEM</span>
-        <h3>Need a Windows Utility?</h3>
-        <p>OMEN Space focuses cleanly on Linux. For Windows laptops, check out these open-source projects:</p>
-        <div class="foot-links">
-          <a href="https://github.com/P4R1H/ohman" target="_blank" rel="noopener">Ohman</a>
-          <a href="https://github.com/theantipopau/omencore" target="_blank" rel="noopener">OmenCore</a>
-        </div>
-      </aside>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap foot-in">
-    <span class="mono" style="font-size:13px;color:var(--ink-3)">GPL-3.0 License &middot; OMEN Space v2.8.1</span>
-    <div class="foot-links">
-      <a href="https://yunusemreyl.github.io" target="_blank" rel="noopener">Yunus Emre Yılmaz</a>
-      <a href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/omenspace/omen-space/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="install.html" data-i18n="navInstall">Kurulum</a>
-    </div>
-  </div>
-</footer>
-
-<div id="hudModal" class="hud-modal" role="dialog" aria-modal="true" aria-label="Quick Control HUD">
-  <div class="hud-card">
-    <div class="os-page-head">
-      <strong>Quick Control HUD (Shift+F2)</strong>
-      <button type="button" id="hudCloseBtn" class="copy-btn">Close</button>
-    </div>
-    <p style="font-size:13px;color:var(--ink-2)">Select active thermal profile immediately from the floating Wayland/X11 HUD:</p>
-    <div class="mode-grid-3">
-      <button type="button" class="mode-card" data-hudmode="eco"><strong>1 · Eco</strong><small>Low Power</small></button>
-      <button type="button" class="mode-card" data-hudmode="balanced"><strong>2 · Balanced</strong><small>Auto Smart</small></button>
-      <button type="button" class="mode-card" data-hudmode="performance"><strong>3 · Perf</strong><small>Full Boost</small></button>
-    </div>
-  </div>
-</div>
-
-<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot zoom">
-  <button id="lbClose" class="lb-close" type="button" aria-label="Close">&times;</button>
-  <div class="lb-box"><img id="lbImg" src="" alt=""></div>
-</div>
-
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/js/boards-data.js"></script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/studio.js"></script>
-<script src="assets/js/site.js"></script>
+  <script src="assets/js/boards-data.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
