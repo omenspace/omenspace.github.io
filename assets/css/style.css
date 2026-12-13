@@ -368,30 +368,8 @@ h3 {
   letter-spacing: -0.015em;
 }
 
-.eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulseDot 2.4s ease-in-out infinite;
-}
-
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
+.hero-center h1 {
+  margin-top: 0;
 }
 
 .btn-pill {
@@ -467,10 +445,6 @@ h3 {
   text-align: center;
   max-width: 780px;
   margin-inline: auto;
-}
-
-.hero-center h1 {
-  margin-top: 20px;
 }
 
 .hero-lead {
@@ -612,15 +586,6 @@ html.js-anim .reveal-scale.is-visible {
   order: 1;
 }
 
-.story-kicker {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 10px;
-  letter-spacing: 0.01em;
-}
-
 .story-copy h2 {
   margin-bottom: 16px;
 }
@@ -743,21 +708,25 @@ html.js-anim .reveal-scale.is-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 420px;
-  padding: 20px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
+  min-height: 360px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .mode-frame img {
-  max-height: 540px;
+  max-height: 560px;
   width: auto;
-  border-radius: 12px;
-  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.25);
+  border-radius: 14px;
+  box-shadow: var(--shot-shadow);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #222226;
   transition: opacity 220ms ease, transform 320ms var(--ease-out);
+}
+
+[data-theme="dark"] .mode-frame img {
+  border-color: rgba(255, 255, 255, 0.09);
 }
 
 .mode-frame img.is-switching {
@@ -1160,7 +1129,7 @@ html.js-anim .reveal-scale.is-visible {
 }
 
 .dl-hero h1 {
-  margin-top: 16px;
+  margin-top: 0;
   font-size: clamp(2.1rem, 4.2vw, 3.1rem);
 }
 
@@ -1608,8 +1577,7 @@ html.js-anim .reveal-scale.is-visible {
   }
   .hero-anim,
   .hero-stage-anim,
-  .hw-img-wrap img,
-  .eyebrow-dot {
+  .hw-img-wrap img {
     animation: none !important;
   }
   *, *::before, *::after {
