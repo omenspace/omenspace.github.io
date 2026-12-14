@@ -106,11 +106,11 @@
       edWin3: 'Early preview builds & source on GitHub',
       edWinBtn: 'Download Latest Release',
       dlTabOneLine: 'One-Line Installer',
-      dlTabArch: 'Arch (PKGBUILD)',
+      dlTabArch: 'Arch (AUR)',
       dlTabNix: 'NixOS (Flakes)',
       dlTabManual: 'Manual Build',
       dlDescOneLine: 'Run in your Linux terminal. Automatically resolves distro dependencies, builds Rust binaries, and installs DKMS drivers:',
-      dlDescArch: 'Clone and build natively with makepkg on Arch Linux, CachyOS, or Manjaro:',
+      dlDescArch: 'Install directly from the AUR on Arch Linux, CachyOS, EndeavourOS, or Manjaro (with yay or paru):',
       dlDescNix: 'Install directly as a NixOS flake profile:',
       dlDescManual: 'Clone the repository and run the setup script manually on any supported Linux distro:',
       copy: 'Copy',
@@ -121,7 +121,7 @@
       faq2Q: 'Does OMEN Space work with Secure Boot enabled?',
       faq2A: 'Yes. The installer detects Secure Boot, signs hp-wmi and hp-omen-extra kernel modules using a MOK key, and guides you through one-time MOK enrollment on reboot.',
       faq3Q: 'How do I update or uninstall later?',
-      faq3A: 'Use the built-in Updates tab inside omen-gui, or run sudo ./setup.sh update / sudo ./setup.sh uninstall from the repository directory.',
+      faq3A: 'For AUR installs, update with yay -Syu --devel. Otherwise use the built-in Updates tab inside omen-gui, or run sudo ./setup.sh update / sudo ./setup.sh uninstall from the repository directory.',
       faq4Q: "How can I check my laptop's DMI Board ID?",
       faq4A: 'Run cat /sys/class/dmi/id/board_name in your terminal and look up that 4-character ID in the compatibility table on the homepage.'
     },
@@ -229,11 +229,11 @@
       edWin3: "Erken önizleme sürümleri ve kaynak kodu GitHub'da",
       edWinBtn: 'Son Sürümü İndir',
       dlTabOneLine: 'Tek Satır Kurulum',
-      dlTabArch: 'Arch (PKGBUILD)',
+      dlTabArch: 'Arch (AUR)',
       dlTabNix: 'NixOS (Flakes)',
       dlTabManual: 'Manuel Derleme',
       dlDescOneLine: 'Linux terminalinizde çalıştırın. Dağıtım bağımlılıklarını otomatik çözer, Rust ikililerini derler ve DKMS sürücülerini kurar:',
-      dlDescArch: 'Arch Linux, CachyOS veya Manjaro üzerinde makepkg ile doğrudan derleyin:',
+      dlDescArch: 'Arch Linux, CachyOS, EndeavourOS veya Manjaro üzerinde doğrudan AUR üzerinden kurun (yay veya paru ile):',
       dlDescNix: 'Doğrudan NixOS Flake profili olarak kurun:',
       dlDescManual: 'Desteklenen herhangi bir Linux dağıtımında depoyu klonlayıp manuel kurun:',
       copy: 'Kopyala',
@@ -244,7 +244,7 @@
       faq2Q: 'Secure Boot açıkken çalışır mı?',
       faq2A: 'Evet. Kurulum betiği Secure Boot durumunu algılar, hp-wmi ve hp-omen-extra modüllerini MOK anahtarıyla imzalar ve yeniden başlatmada tek seferlik MOK kaydı için sizi yönlendirir.',
       faq3Q: 'Daha sonra nasıl günceller veya kaldırırım?',
-      faq3A: 'omen-gui içindeki Güncellemeler sekmesini kullanabilir veya depo klasöründe sudo ./setup.sh update / sudo ./setup.sh uninstall çalıştırabilirsiniz.',
+      faq3A: 'AUR kurulumları için yay -Syu --devel ile güncelleyin. Diğer kurulumlarda omen-gui içindeki Güncellemeler sekmesini kullanabilir veya depo klasöründe sudo ./setup.sh update / sudo ./setup.sh uninstall çalıştırabilirsiniz.',
       faq4Q: 'Cihazımın DMI Board ID değerini nasıl öğrenebilirim?',
       faq4A: 'Terminalde cat /sys/class/dmi/id/board_name komutunu çalıştırıp çıkan 4 karakterlik kodu ana sayfadaki uyumluluk tablosunda arayabilirsiniz.'
     }
@@ -255,7 +255,7 @@
       stable: 'curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --stable',
       canary: 'curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --canary'
     },
-    arch: 'git clone https://github.com/omenspace/omen-space.git && cd omen-space && makepkg -si',
+    arch: 'yay -S omen-space-git',
     nix: 'nix profile install github:omenspace/omen-space',
     manual: 'git clone https://github.com/omenspace/omen-space.git && cd omen-space && sudo ./setup.sh install'
   };

@@ -131,7 +131,7 @@
             <div class="switcher-track" role="tablist" aria-label="Installation method">
               <div class="switcher-indicator" aria-hidden="true"></div>
               <button class="switch-btn" type="button" role="tab" aria-selected="true" data-dl-method="oneline" data-i18n="dlTabOneLine">One-Line Installer</button>
-              <button class="switch-btn" type="button" role="tab" aria-selected="false" data-dl-method="arch" data-i18n="dlTabArch">Arch (PKGBUILD)</button>
+              <button class="switch-btn" type="button" role="tab" aria-selected="false" data-dl-method="arch" data-i18n="dlTabArch">Arch (AUR)</button>
               <button class="switch-btn" type="button" role="tab" aria-selected="false" data-dl-method="nix" data-i18n="dlTabNix">NixOS (Flakes)</button>
               <button class="switch-btn" type="button" role="tab" aria-selected="false" data-dl-method="manual" data-i18n="dlTabManual">Manual Build</button>
             </div>
@@ -154,7 +154,7 @@
           <div class="distro-strip">
             <span class="distro-pill">Ubuntu / Debian (apt)</span>
             <span class="distro-pill">Fedora / RHEL (dnf)</span>
-            <span class="distro-pill">Arch / CachyOS (pacman)</span>
+            <span class="distro-pill">Arch / CachyOS (AUR)</span>
             <span class="distro-pill">openSUSE (zypper)</span>
             <span class="distro-pill">NixOS (Flakes)</span>
           </div>
@@ -198,7 +198,7 @@
               </button>
               <div class="faq-a-wrap">
                 <div class="faq-a">
-                  <p data-i18n="faq3A">Use the built-in Updates tab inside <code>omen-gui</code>, or run <code>sudo ./setup.sh update</code> / <code>sudo ./setup.sh uninstall</code> from the repository directory.</p>
+                  <p data-i18n="faq3A">For AUR installs, update with <code>yay -Syu --devel</code>. Otherwise use the built-in Updates tab inside <code>omen-gui</code>, or run <code>sudo ./setup.sh update</code> / <code>sudo ./setup.sh uninstall</code> from the repository directory.</p>
                 </div>
               </div>
             </div>
@@ -245,6 +245,7 @@
           <h4 data-i18n="footResources">Resources</h4>
           <ul>
             <li><a href="https://github.com/omenspace/omen-space/releases" target="_blank" rel="noopener" data-i18n="releases">Releases</a></li>
+            <li><a href="https://aur.archlinux.org/packages/omen-space-git" target="_blank" rel="noopener">AUR (omen-space-git)</a></li>
             <li><a href="https://github.com/omenspace/omen-space/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li>
             <li><a href="https://github.com/omenspace/omen-space/discussions" target="_blank" rel="noopener">Discussions</a></li>
             <li><a href="https://github.com/omenspace/omen-space/security/advisories/new" target="_blank" rel="noopener" data-i18n="security">Security</a></li>
@@ -269,6 +270,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=6"></script>
+  <script src="assets/js/main.js?v=7"></script>
 </body>
 </html>
