@@ -130,12 +130,14 @@
 
     function close() {
       drawer.classList.remove('is-open');
+      document.documentElement.classList.remove('drawer-open');
       document.body.classList.remove('drawer-open');
       burger.setAttribute('aria-expanded', 'false');
     }
 
     burger.addEventListener('click', function () {
       var open = drawer.classList.toggle('is-open');
+      document.documentElement.classList.toggle('drawer-open', open);
       document.body.classList.toggle('drawer-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });

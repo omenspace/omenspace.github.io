@@ -358,8 +358,10 @@ button, input {
   }
 }
 
+html.drawer-open,
 body.drawer-open {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .mobile-drawer {
@@ -1889,6 +1891,16 @@ html.js-anim .reveal-scale.is-visible {
 }
 
 @media (max-width: 720px) {
+  body {
+    padding-top: var(--header-h);
+  }
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
   .beam-card {
     width: 260px;
   }
