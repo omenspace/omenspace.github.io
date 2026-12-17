@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HTML_FILES = ['index.html', 'download.html', 'guide.html'];
+const HTML_FILES = ['index.html', 'download.html', 'guide.html', 'legal.html'];
 let failures = 0;
 
 function assert(cond, msg) {
