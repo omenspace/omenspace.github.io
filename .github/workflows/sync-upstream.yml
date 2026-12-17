@@ -1,0 +1,38 @@
+name: Sync Upstream Release & Boards
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync release tag and boards.json from omenspace/omen-space
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-upstream.mjs
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet assets/js/boards-data.js assets/js/release-data.js; then
+            echo "No upstream changes."
+            exit 0
+          fi
+          git add assets/js/boards-data.js assets/js/release-data.js
+          git commit -m "chore: sync upstream release tag and boards data"
+          git push

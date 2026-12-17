@@ -3,21 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OMEN Space — Open-Source Hardware Control Center for HP OMEN &amp; Victus</title>
-  <meta name="description" content="Open-source hardware control center for HP OMEN, Victus, and Transcend devices — native Rust + GTK4 on Linux, with a native Windows edition in active development.">
+  <title>OMEN Space — Open-Source Hardware Control Center for HP Devices</title>
+  <meta name="description" content="Open-source hardware control center for HP devices — native, fast, and lightweight across Linux and Windows.">
   <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://omenspace.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OMEN Space — Open-Source Hardware Control Center for HP Devices">
+  <meta property="og:description" content="Open-source hardware control center for HP devices — native, fast, and lightweight across Linux and Windows.">
+  <meta property="og:url" content="https://omenspace.github.io/">
+  <meta property="og:image" content="https://omenspace.github.io/images/perf.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OMEN Space",
+    "operatingSystem": "Linux, Windows",
+    "applicationCategory": "UtilitiesApplication",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "url": "https://omenspace.github.io/"
+  }
+  </script>
   <link rel="icon" href="images/omenspace.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     (function () {
-      var t = localStorage.getItem('omenspace-theme') || 'light';
-      document.documentElement.dataset.theme = t;
+      var mode = localStorage.getItem('omenspace-theme') || 'auto';
+      var h = new Date().getHours();
+      var resolved = (mode === 'light' || mode === 'dark') ? mode : (h >= 7 && h < 19 ? 'light' : 'dark');
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.dataset.theme = resolved;
       document.documentElement.classList.add('js-anim');
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -26,26 +47,36 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <img src="images/omenspace.png" alt="" width="28" height="28">
+        <img src="images/omenspace.png" alt="OMEN Space" width="26" height="26">
         <span>OMEN Space</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#story" data-i18n="navOverview">Overview</a>
-        <a href="#modes" data-i18n="navStudio">Studio</a>
-        <a href="#hardware" data-i18n="navHardware">Hardware</a>
-        <a href="#ecosystem" data-i18n="navEcosystem">Ecosystem</a>
+        <a href="#modes" data-i18n="navStudio">Interface</a>
+        <a href="#hardware" data-i18n="navHardware">Compatibility</a>
+        <a href="guide.html" data-i18n="navGuides">Docs</a>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button class="lang-btn" type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+        <a class="icon-btn github-btn" href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener" aria-label="GitHub Repository">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+
+        <div class="lang-select-wrap">
+          <select class="lang-select" id="langSelect" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="tr">TR</option>
+            <option value="zh">中文</option>
+            <option value="es">ES</option>
+            <option value="it">IT</option>
+          </select>
         </div>
 
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme (Auto / Light / Dark)">
           <svg class="ic-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <span class="theme-auto-badge" aria-hidden="true">A</span>
         </button>
 
         <a class="nav-cta" href="download.html" data-i18n="navDownload">Download</a>
@@ -57,39 +88,179 @@
     </div>
 
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
-      <a href="#story" data-i18n="navOverview">Overview</a>
-      <a href="#modes" data-i18n="navStudio">Studio</a>
-      <a href="#hardware" data-i18n="navHardware">Hardware</a>
-      <a href="#ecosystem" data-i18n="navEcosystem">Ecosystem</a>
-      <a href="download.html" data-i18n="navDownload">Download</a>
+      <div class="mobile-drawer-links">
+        <a href="#story" data-i18n="navOverview">Overview</a>
+        <a href="#modes" data-i18n="navStudio">Interface</a>
+        <a href="#hardware" data-i18n="navHardware">Compatibility</a>
+        <a href="guide.html" data-i18n="navGuides">Docs</a>
+        <a href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="mobile-drawer-controls">
+        <div class="mobile-control-group">
+          <span class="mobile-control-label" data-i18n="mobileTheme">Theme</span>
+          <div class="mobile-seg-bar" role="group" aria-label="Theme">
+            <button class="mobile-seg-btn" type="button" data-set-theme="auto" aria-pressed="true">Auto</button>
+            <button class="mobile-seg-btn" type="button" data-set-theme="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+            <button class="mobile-seg-btn" type="button" data-set-theme="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+          </div>
+        </div>
+
+        <div class="mobile-control-group">
+          <span class="mobile-control-label" data-i18n="mobileLang">Language</span>
+          <div class="mobile-seg-bar mobile-seg-lang" role="group" aria-label="Language">
+            <button class="mobile-seg-btn" type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button class="mobile-seg-btn" type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+            <button class="mobile-seg-btn" type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+            <button class="mobile-seg-btn" type="button" data-set-lang="es" aria-pressed="false">ES</button>
+            <button class="mobile-seg-btn" type="button" data-set-lang="it" aria-pressed="false">IT</button>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn-pill btn-primary mobile-drawer-cta" href="download.html" data-i18n="navDownload">Download</a>
     </nav>
   </header>
+
+  <div id="dockCallout" class="dock-callout" hidden>
+    <span class="dock-callout-arrow" aria-hidden="true">↑</span>
+    <span data-i18n="dockDiscover">Discover OMEN Space</span>
+  </div>
 
   <main id="main-content">
     <!-- HERO -->
     <section class="hero" id="top">
       <div class="container">
-        <div class="hero-center">
-          <h1 class="hero-anim" style="--d: 40ms" data-i18n="heroTitle">
-            Take full native control of your HP OMEN &amp; Victus.
-          </h1>
+        <div class="hero-grid">
+          <div class="hero-center">
+            <h1 class="hero-anim" style="--d: 40ms" data-i18n="heroTitle">
+              Control your PC the way it should be — fast and effortless.
+            </h1>
 
-          <p class="hero-lead hero-anim" style="--d: 120ms" data-i18n="heroLead">
-            Quiet when you work, fearless when you game. Shipping today as a ~3 MB Rust daemon &amp; GTK4 app on Linux, with a native Windows edition actively in development.
-          </p>
+            <p class="hero-lead hero-anim" style="--d: 120ms" data-i18n="heroLead">
+              Maximum control over your device with a clean, lightweight interface and zero bloat.
+            </p>
 
-          <div class="hero-cta-row hero-anim" style="--d: 200ms">
-            <a class="btn-pill btn-primary" href="download.html">
-              <span data-i18n="heroPrimary">Download OMEN Space</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a class="btn-pill btn-ghost" href="#story" data-i18n="heroSecondary">Explore Features</a>
+            <div class="hero-cta-row hero-anim" style="--d: 200ms">
+              <a class="btn-pill btn-primary" href="download.html">
+                <span data-i18n="heroPrimary">Download OMEN Space</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn-pill btn-ghost" href="https://github.com/omenspace/omen-space" target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span data-i18n="ctaGithub">View on GitHub</span>
+              </a>
+              <a class="btn-pill btn-ghost" href="#story" data-i18n="heroSecondary">Explore Features</a>
+            </div>
           </div>
-        </div>
 
-        <div class="hero-stage hero-stage-anim">
-          <div class="hero-shot" data-parallax="16">
-            <img src="images/perf.png?v=5" alt="OMEN Space Performance &amp; Fan Control">
+          <div class="hero-stage hero-stage-anim">
+            <div class="iso-scene" aria-hidden="true">
+              <svg class="iso-svg" viewBox="0 0 640 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="isoBeam" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+                  </linearGradient>
+                  <linearGradient id="isoPillar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.18"/>
+                  </linearGradient>
+                  <linearGradient id="isoPlateTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--surface)" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="var(--surface-tint)" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Diagonal background light band -->
+                <polygon points="150,495 640,210 640,360 390,500" fill="url(#isoBeam)"/>
+
+                <!-- Connection lines from base platform to satellite nodes -->
+                <path d="M235 280 L150 230 M405 275 L495 222 M310 385 L370 420" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 4"/>
+
+                <!-- 3 Rising Isometric Telemetry Pillars: ECO / BALANCED / PERFORMANCE -->
+                <g class="iso-pillars">
+                  <!-- Pillar 1 (Left - ECO) -->
+                  <polygon points="270,185 300,168 300,255 270,272" fill="url(#isoPillar)"/>
+                  <polygon points="300,168 330,185 330,272 300,255" fill="var(--accent)" fill-opacity="0.28"/>
+                  <polygon points="270,175 300,158 330,175 300,192" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+                  <text x="300" y="148" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10" font-weight="700">ECO</text>
+
+                  <!-- Pillar 2 (Center - BALANCED) -->
+                  <polygon points="332,140 362,123 362,235 332,252" fill="url(#isoPillar)"/>
+                  <polygon points="362,123 392,140 392,252 362,235" fill="var(--accent)" fill-opacity="0.32"/>
+                  <polygon points="332,130 362,113 392,130 362,147" fill="var(--surface)" stroke="#38bdf8" stroke-width="1.5"/>
+                  <text x="362" y="103" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="10" font-weight="700">BALANCED</text>
+
+                  <!-- Pillar 3 (Right - PERFORMANCE) -->
+                  <polygon points="394,98 424,81 424,215 394,232" fill="url(#isoPillar)"/>
+                  <polygon points="424,81 454,98 454,232 424,215" fill="var(--accent)" fill-opacity="0.36"/>
+                  <polygon points="394,88 424,71 454,88 424,105" fill="var(--surface)" stroke="#38bdf8" stroke-width="1.5"/>
+                  <text x="424" y="61" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="10" font-weight="700">PERFORMANCE</text>
+                </g>
+
+                <!-- Floating Feature Badges -->
+                <g font-family="var(--font-mono)" font-size="10" font-weight="700">
+                  <rect x="64" y="346" width="128" height="24" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                  <circle cx="78" cy="358" r="3.5" fill="#2ec27e"/>
+                  <text x="88" y="362" fill="var(--text-secondary)">ZERO BUFFERBLOAT</text>
+
+                  <rect x="466" y="330" width="96" height="24" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                  <circle cx="480" cy="342" r="3.5" fill="var(--accent)"/>
+                  <text x="490" y="346" fill="var(--text-secondary)">BIOS MUX</text>
+                </g>
+
+                <!-- Main Central Isometric Board -->
+                <g>
+                  <!-- Extrusion depth -->
+                  <polygon points="175,305 330,395 495,300 495,316 330,411 175,321" fill="var(--accent)" fill-opacity="0.24"/>
+                  <!-- Top face -->
+                  <polygon points="175,305 340,210 495,300 330,395" fill="url(#isoPlateTop)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                  <!-- Circuit traces on top face -->
+                  <path d="M250 305 L295 279 L340 305 L385 279 L425 302" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.75"/>
+                  <path d="M295 332 L335 309 L375 332" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+                  <!-- Core chip -->
+                  <polygon points="315,302 340,288 365,302 340,316" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="1.6"/>
+                </g>
+
+                <!-- Satellite Node Left: CPU -->
+                <g>
+                  <polygon points="88,215 145,182 202,215 145,248" fill="url(#isoPlateTop)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                  <polygon points="88,215 145,248 202,215 202,224 145,257 88,224" fill="var(--accent)" fill-opacity="0.22"/>
+                  <!-- CPU die & pins -->
+                  <rect x="133" y="201" width="24" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+                  <rect x="139" y="207" width="12" height="12" rx="2" fill="var(--accent)"/>
+                  <path d="M139 197v4M145 197v4M151 197v4M139 225v4M145 225v4M151 225v4M129 207h4M129 213h4M129 219h4M157 207h4M157 213h4M157 219h4" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round"/>
+                  <text x="145" y="274" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11" font-weight="700">CPU</text>
+                </g>
+
+                <!-- Satellite Node Right: GPU -->
+                <g>
+                  <polygon points="458,205 515,172 572,205 515,238" fill="url(#isoPlateTop)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                  <polygon points="458,205 515,238 572,205 572,214 515,247 458,214" fill="var(--accent)" fill-opacity="0.22"/>
+                  <!-- GPU dual-fan shroud icon -->
+                  <rect x="495" y="196" width="40" height="18" rx="4" fill="var(--accent-soft)" stroke="#0284c7" stroke-width="1.4"/>
+                  <circle cx="506" cy="205" r="5" fill="#38bdf8" fill-opacity="0.35" stroke="#0284c7" stroke-width="1.3"/>
+                  <circle cx="524" cy="205" r="5" fill="#38bdf8" fill-opacity="0.35" stroke="#0284c7" stroke-width="1.3"/>
+                  <!-- Floating mini cube -->
+                  <polygon points="507,148 515,143 523,148 515,153" fill="#38bdf8"/>
+                  <polygon points="507,148 515,153 515,162 507,157" fill="var(--accent)"/>
+                  <polygon points="523,148 515,153 515,162 523,157" fill="#0284c7"/>
+                  <text x="515" y="264" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11" font-weight="700">GPU</text>
+                </g>
+
+                <!-- Satellite Node Bottom: FAN -->
+                <g>
+                  <polygon points="333,425 390,392 447,425 390,458" fill="url(#isoPlateTop)" stroke="var(--border-strong)" stroke-width="1.4"/>
+                  <polygon points="333,425 390,458 447,425 447,434 390,467 333,434" fill="var(--accent)" fill-opacity="0.22"/>
+                  <!-- Fan turbine icon -->
+                  <circle cx="390" cy="423" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+                  <path d="M390 423 C390 415 396 413 398 417 C400 421 394 423 390 423 Z M390 423 C398 423 400 429 396 431 C392 433 390 427 390 423 Z M390 423 C390 431 384 433 382 429 C380 425 386 423 390 423 Z M390 423 C382 423 380 417 384 415 C388 413 390 419 390 423 Z" fill="var(--accent)"/>
+                  <circle cx="390" cy="423" r="2.5" fill="#38bdf8"/>
+                  <text x="390" y="484" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11" font-weight="700">FAN</text>
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -217,17 +388,23 @@
         <div class="switcher-wrap reveal" style="--d: 80ms">
           <div class="switcher-track" role="tablist" aria-label="Control interfaces">
             <div class="switcher-indicator" aria-hidden="true"></div>
-            <button class="switch-btn" type="button" role="tab" aria-selected="true" data-mode-img="images/keyboard.png?v=5" data-mode-cap="capRgb" data-i18n="modeRgb">RGB Studio</button>
+            <button class="switch-btn" type="button" role="tab" aria-selected="true" data-mode-img="images/perf.png?v=5" data-mode-cap="capPerf">Performance</button>
+            <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/appprofiles.png?v=5" data-mode-cap="capProfiles">Profiles</button>
+            <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/monitor.png?v=5" data-mode-cap="capMonitor">Monitor</button>
+            <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/undervolt.png?v=5" data-mode-cap="capPower">Power</button>
+            <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/mux.png?v=5" data-mode-cap="capMux">MUX</button>
+            <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/keyboard.png?v=5" data-mode-cap="capRgb" data-i18n="modeRgb">RGB Studio</button>
             <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/quickoverlay.png?v=5" data-mode-cap="capOverlay" data-i18n="modeHud">Quick HUD</button>
             <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/cli.png?v=5" data-mode-cap="capCli" data-i18n="modeCli">Terminal CLI</button>
+            <button class="switch-btn" type="button" role="tab" aria-selected="false" data-mode-img="images/diagno.png?v=5" data-mode-cap="capDiag">Diagnostics</button>
           </div>
         </div>
 
         <div class="mode-stage reveal-scale">
           <div class="mode-frame">
-            <img id="modeImg" src="images/keyboard.png?v=5" alt="OMEN Space RGB Studio" loading="lazy">
+            <img id="modeImg" src="images/perf.png?v=5" alt="OMEN Space Performance &amp; Fan Control" loading="lazy">
           </div>
-          <p class="mode-caption" id="modeCaption" data-i18n="capRgb">4-zone OMEN, single-zone Victus, Lightbar, and Darfon/Primax per-key HID lighting with automatic keyboard layout detection.</p>
+          <p class="mode-caption" id="modeCaption" data-i18n="capPerf">Eco, Balanced, Performance modes and custom CPU/GPU fan curves.</p>
         </div>
       </div>
     </section>
@@ -280,11 +457,11 @@
             <div class="stat-label" data-i18n="stat1">Native Rust daemon</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num"><span data-count="107">107</span></div>
+            <div class="stat-num"><span data-count="108" data-board-stat="models">108</span></div>
             <div class="stat-label" data-i18n="stat2">Supported board profiles</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num"><span data-count="94">94</span></div>
+            <div class="stat-num"><span data-count="95" data-board-stat="verified">95</span></div>
             <div class="stat-label" data-i18n="stat3">Hardware-verified boards</div>
           </div>
           <div class="stat-box">
@@ -293,7 +470,11 @@
           </div>
         </div>
 
-        <div class="boards-shell reveal">
+        <div id="compatTip" class="compat-tip" hidden>
+          <span data-i18n="compatGuideTip">↓ Search your Board ID or model name here to check compatibility</span>
+        </div>
+
+        <div class="boards-shell reveal" id="boardsShell">
           <div class="boards-controls">
             <input class="search-input" id="boardSearch" type="search" placeholder="Search board ID (e.g. 8D42, 8F21) or model..." data-i18n-placeholder="searchPh" aria-label="Search supported boards">
 
@@ -365,14 +546,11 @@
               <span class="eco-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
               </span>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <h3>OMEN Space for Windows</h3>
-                <span class="badge badge-verified" data-i18n="ecoWinBadge">In Development</span>
-              </div>
-              <p data-i18n="ecoWinBody">We are actively building a native Windows edition delivering lightweight hardware-level fan and RGB control with zero OMEN Gaming Hub bloat.</p>
+              <h3 data-i18n="ecoWinTitle">Available on Every Platform</h3>
+              <p data-i18n="ecoWinBody">Native editions for both Linux and Windows delivering lightweight hardware-level fan and RGB control with zero bloat.</p>
             </div>
-            <a class="eco-arrow" href="https://github.com/omenspace/omen-space-windows" target="_blank" rel="noopener">
-              <strong>omenspace/omen-space-windows</strong> <span>→</span>
+            <a class="eco-arrow" href="download.html">
+              <strong data-i18n="navDownload">Download</strong> <span>→</span>
             </a>
           </div>
 
@@ -397,8 +575,8 @@
       <div class="container">
         <div class="cta-banner reveal-scale">
           <div class="cta-banner-in">
-            <h2 data-i18n="ctaTitle">Ready to take control of your HP OMEN or Victus?</h2>
-            <p data-i18n="ctaBody">Download OMEN Space v2.8.2 for Linux today, or follow our Windows edition currently in active development on GitHub.</p>
+            <h2 data-i18n="ctaTitle">Ready to take control of your HP device?</h2>
+            <p data-i18n="ctaBody">Get the right edition of OMEN Space for your operating system today, or explore the source on GitHub.</p>
             <div class="hero-cta-row" style="margin-top: 0;">
               <a class="btn-pill btn-primary" href="download.html">
                 <span data-i18n="heroPrimary">Download OMEN Space</span>
@@ -462,7 +640,31 @@
     </div>
   </footer>
 
+  <div id="boardModal" class="lightbox" role="dialog" aria-modal="true" aria-label="Board details" hidden>
+    <div class="board-modal-box">
+      <button type="button" class="lightbox-close" id="bmClose" aria-label="Close">×</button>
+      <h3 id="bmTitle" style="margin-bottom: 4px;"></h3>
+      <p id="bmSub" style="margin: 0; font-size: 13px; color: var(--text-muted);"></p>
+      <div class="board-modal-grid" id="bmGrid"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a id="bmIssueLink" class="btn-pill btn-primary" href="https://github.com/omenspace/omen-space/issues/new/choose" target="_blank" rel="noopener" data-i18n="submitBoard">Submit a board</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="heroLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" id="lbClose" aria-label="Close">×</button>
+      <img id="lbImg" src="" alt="">
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lbNext" aria-label="Next screenshot">›</button>
+  </div>
+
   <script src="assets/js/boards-data.js"></script>
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/release-data.js"></script>
+  <script src="assets/js/i18n.js?v=13"></script>
+  <script src="assets/js/main.js?v=17"></script>
 </body>
 </html>

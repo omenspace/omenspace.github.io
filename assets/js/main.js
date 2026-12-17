@@ -1,264 +1,35 @@
 (function () {
   'use strict';
 
-  var COPY = {
-    en: {
-      skip: 'Skip to content',
-      navOverview: 'Overview',
-      navStudio: 'Studio',
-      navHardware: 'Hardware',
-      navEcosystem: 'Ecosystem',
-      navDownload: 'Download',
-      heroTitle: 'Take full native control of your HP OMEN & Victus.',
-      heroLead: 'Quiet when you work, fearless when you game. Shipping today as a ~3 MB Rust daemon & GTK4 app on Linux, with a native Windows edition actively in development.',
-      heroPrimary: 'Download OMEN Space',
-      heroSecondary: 'Explore Features',
-      s1Title: 'Automatic profiles for every app and game.',
-      s1Body: 'Pair window focus detection (Wayland & X11) and Feral GameMode triggers with your Eco, Balanced, Performance, and custom fan presets automatically.',
-      s1P1: 'Per-application thermal and fan profiles that restore on exit',
-      s1P2: 'Wayland app-id and X11 WM_CLASS window matching',
-      s1P3: 'Automatic Feral GameMode profile activation without manual tweaks',
-      s2Title: 'Live hardware graphs and zero-bufferbloat gaming.',
-      s2Body: 'Watch 60-second CPU and GPU power, temperature, and load charts alongside an opt-in Linux networking stack built for low-latency multiplayer.',
-      s2P1: 'CAKE lag reduction & automatic DSCP CS4 game traffic prioritization',
-      s2P2: 'Dual Force: route games over Ethernet while downloads stay on Wi-Fi',
-      s2P3: 'Per-application bandwidth limits via clean nftables rules',
-      s3Title: 'Protect your battery and unlock real silicon efficiency.',
-      s3Body: 'Fine-tune Intel RAPL power limits, TCC thermal offsets, MSR undervolting, and AMD Ryzen SMU settings while keeping battery wear at bay.',
-      s3P1: 'HP WMI battery charge limiter with stop/start hysteresis & sleep hold',
-      s3P2: 'Board-aware PL1/PL2 bounds preventing 0 W firmware collapse',
-      s3P3: 'Safe undervolt trial guard that recovers automatically after crash',
-      s4Title: 'BIOS-verified MUX switching that respects battery life.',
-      s4Body: 'Switch between Hybrid, Discrete, Advanced Optimus, and Integrated modes validated against your BIOS capability bitmask before any write occurs.',
-      s4P1: 'Passive D3cold awareness never wakes a sleeping NVIDIA dGPU',
-      s4P2: 'Live display connector routing and PRIME offload launch helper',
-      modesTitle: 'Lighting, instant HUD, or pure terminal.',
-      modesLead: 'Customize every key in RGB Studio, toggle profiles mid-game with Shift+F2, or automate everything from omen-cli.',
-      modeRgb: 'RGB Studio',
-      modeHud: 'Quick HUD',
-      modeCli: 'Terminal CLI',
-      capRgb: '4-zone OMEN, single-zone Victus, Lightbar, and Darfon/Primax per-key HID lighting with automatic keyboard layout detection.',
-      capOverlay: 'Lightweight Libadwaita floating overlay (Shift+F2) synchronized live with the tray and main window.',
-      capCli: 'Scriptable terminal dashboard and CLI commands for thermal profiles, fan curves, MUX switching, diagnostics, and RGB.',
-      hwTitle: 'Built for the entire HP OMEN & Victus family.',
-      hwLead: 'From classic 2019 laptops to 2026 HyperX OMEN and Transcend models, every board profile is checked against real DMI hardware tables.',
-      hwOmen: 'Dual-fan WMI, MUX switching, 4-zone & per-key RGB, dynamic GPU boost.',
-      hwVictus: 'Thermal profiles, Victus-S fan tables, single-zone lighting, and battery care.',
-      hwTranscend: 'USB HID per-key RGB, cTGP/PPAB boost, and quiet D3cold power savings.',
-      hwDesktopTitle: 'OMEN & Victus Desktops',
-      hwDesktop: 'Desktop RGB chassis zones, thermal profiles, and clean system monitoring.',
-      stat1: 'Native Rust daemon',
-      stat2: 'Supported board profiles',
-      stat3: 'Hardware-verified boards',
-      stat4: 'Linux distribution families',
-      searchPh: 'Search board ID (e.g. 8D42, 8F21) or model...',
-      famAll: 'All',
-      famLegacy: 'Legacy',
-      verifiedOnly: 'Verified only',
-      colId: 'Board ID',
-      colModel: 'Model',
-      colYear: 'Year',
-      colStatus: 'Status',
-      colCaps: 'Capabilities',
-      statusVerified: 'Verified',
-      statusInferred: 'Supported',
-      boardIdHint: 'Find yours:',
-      submitBoard: 'Submit a board',
-      showAll: 'Show all models',
-      showLess: 'Show fewer',
-      showingCount: 'Showing {shown} of {total} models',
-      noMatches: 'No matching boards found.',
-      ecoTitle: 'Open, auditable, and community-driven.',
-      ecoSecTitle: 'Split-Privilege Security',
-      ecoSecBody: 'Unprivileged GUI, tray, and CLI talk over Polkit-gated D-Bus while the root daemon clamps every hardware write and signs DKMS modules for Secure Boot.',
-      ecoSecLink: 'Security Policy',
-      ecoWinBadge: 'In Development',
-      ecoWinBody: 'We are actively building a native Windows edition delivering lightweight hardware-level fan and RGB control with zero OMEN Gaming Hub bloat.',
-      ecoOrgTitle: 'Community & Organization',
-      ecoOrgBody: 'Maintained by dedicated Linux hardware contributors under the omenspace GitHub organization with transparent CI and GPL-3.0 code.',
-      ctaTitle: 'Ready to take control of your HP OMEN or Victus?',
-      ctaBody: 'Download OMEN Space v2.8.2 for Linux today, or follow our Windows edition currently in active development on GitHub.',
-      ctaGithub: 'View on GitHub',
-      disclaimer: 'OMEN Space is an independent open-source project (GPL-3.0) and is not affiliated with or endorsed by HP Inc.',
-      footProduct: 'Product',
-      footResources: 'Resources',
-      footOrg: 'Organization',
-      releases: 'Releases',
-      security: 'Security',
-      dlTitle: 'Download OMEN Space',
-      dlLead: 'Select the edition that fits your setup. The installer builds the workspace locally and configures DKMS kernel modules automatically.',
-      edStableBadge: 'Recommended',
-      edStableSub: 'Verified v2.8.2 release tag for everyday reliability.',
-      edStable1: 'Tested release binaries & DKMS drivers',
-      edStable2: 'Automatic dependency & MOK signing',
-      edStable3: 'Tracks tagged releases in GUI updater',
-      edStableBtn: 'Install Stable',
-      edCanaryBadge: 'Rolling',
-      edCanarySub: 'Latest commits directly from the main branch.',
-      edCanary1: 'Newest board profiles & kernel fixes',
-      edCanary2: 'Same split-privilege security & DKMS',
-      edCanary3: 'Tracks main commits in GUI updater',
-      edCanaryBtn: 'Install Canary',
-      edWinBadge: 'Windows 10 / 11 · In Development',
-      edWinSub: 'Native Windows edition currently in active development.',
-      edWin1: 'Lightweight fan & RGB control',
-      edWin2: 'Zero OMEN Gaming Hub telemetry',
-      edWin3: 'Early preview builds & source on GitHub',
-      edWinBtn: 'Download Latest Release',
-      dlTabOneLine: 'One-Line Installer',
-      dlTabArch: 'Arch (AUR)',
-      dlTabNix: 'NixOS (Flakes)',
-      dlTabManual: 'Manual Build',
-      dlDescOneLine: 'Run in your Linux terminal. Automatically resolves distro dependencies, builds Rust binaries, and installs DKMS drivers:',
-      dlDescArch: 'Install directly from the AUR on Arch Linux, CachyOS, EndeavourOS, or Manjaro (with yay or paru):',
-      dlDescNix: 'Install directly as a NixOS flake profile:',
-      dlDescManual: 'Clone the repository and run the setup script manually on any supported Linux distro:',
-      copy: 'Copy',
-      copied: 'Copied ✓',
-      faqTitle: 'Frequently Asked Questions',
-      faq1Q: 'What should I do right after installation?',
-      faq1A: 'Log out and back in (or reboot) once so your user receives the omen-hw group, then run omen-cli system info or launch omen-gui.',
-      faq2Q: 'Does OMEN Space work with Secure Boot enabled?',
-      faq2A: 'Yes. The installer detects Secure Boot, signs hp-wmi and hp-omen-extra kernel modules using a MOK key, and guides you through one-time MOK enrollment on reboot.',
-      faq3Q: 'How do I update or uninstall later?',
-      faq3A: 'For AUR installs, update with yay -Syu --devel. Otherwise use the built-in Updates tab inside omen-gui, or run sudo ./setup.sh update / sudo ./setup.sh uninstall from the repository directory.',
-      faq4Q: "How can I check my laptop's DMI Board ID?",
-      faq4A: 'Run cat /sys/class/dmi/id/board_name in your terminal and look up that 4-character ID in the compatibility table on the homepage.'
-    },
-    tr: {
-      skip: 'İçeriğe geç',
-      navOverview: 'Genel Bakış',
-      navStudio: 'Stüdyo',
-      navHardware: 'Donanım',
-      navEcosystem: 'Ekosistem',
-      navDownload: 'İndir',
-      heroTitle: "HP OMEN ve Victus'unuzun tüm kontrolünü elinize alın.",
-      heroLead: "Çalışırken sessiz, oyunda sınır tanımayan. Linux'ta ~3 MB Rust servisi ve yerel GTK4 arayüzüyle hazır; yerel Windows sürümü ise aktif olarak geliştiriliyor.",
-      heroPrimary: "OMEN Space'i İndir",
-      heroSecondary: 'Özellikleri Keşfet',
-      s1Title: 'Her uygulama ve oyun için otomatik profiller.',
-      s1Body: 'Wayland & X11 pencere odak algılamasını ve Feral GameMode tetikleyicilerini Eco, Balanced, Performance ve özel fan eğrilerinizle otomatik eşleştirin.',
-      s1P1: 'Uygulamadan çıkınca eski haline dönen termal ve fan profilleri',
-      s1P2: 'Wayland app-id ve X11 WM_CLASS pencere eşleştirme desteği',
-      s1P3: 'Feral GameMode algılandığında otomatik oyun profili aktivasyonu',
-      s2Title: 'Canlı donanım grafikleri ve sıfır bufferbloat.',
-      s2Body: '60 saniyelik CPU/GPU güç, sıcaklık ve yük grafiklerini izlerken düşük gecikmeli çok oyunculu deneyim için isteğe bağlı Linux ağ iyileştirmelerini açın.',
-      s2P1: 'CAKE gecikme azaltma ve otomatik DSCP CS4 oyun trafiği önceliği',
-      s2P2: 'Dual Force: oyunları Ethernet üzerinden, indirmeleri Wi-Fi üzerinden yönlendirin',
-      s2P3: 'Temiz nftables kurallarıyla uygulama bazlı bant genişliği sınırları',
-      s3Title: 'Pilinizi koruyun, işlemcinizin gerçek verimliliğini açın.',
-      s3Body: 'Pil yıpranmasını azaltırken Intel RAPL güç limitlerini, TCC sıcaklık sınırını, MSR voltaj düşürmeyi ve AMD Ryzen SMU ayarlarını güvenle yönetin.',
-      s3P1: 'Dur/başlat histerezisli ve kapalıyken korumalı HP WMI şarj sınırlayıcı',
-      s3P2: '0 W firmware çökmesini önleyen anakarta özel PL1/PL2 sınırları',
-      s3P3: 'Sistem çökmesi sonrası otomatik geri dönen güvenli undervolt koruması',
-      s4Title: 'Pil ömrüne saygı duyan BIOS onaylı MUX geçişi.',
-      s4Body: 'Herhangi bir yazma yapmadan önce BIOS yetenek bitmaskı üzerinden doğrulanan Hybrid, Discrete, Advanced Optimus ve Integrated modları arasında geçiş yapın.',
-      s4P1: 'Pasif D3cold algılaması uykudaki NVIDIA dGPUyu asla uyandırmaz',
-      s4P2: 'Canlı ekran çıkışı yönlendirmesi ve PRIME offload başlatma yardımcısı',
-      modesTitle: 'Aydınlatma, anlık HUD veya saf terminal.',
-      modesLead: 'RGB Stüdyoda tuş bazlı renkler tasarlayın, oyun içinde Shift+F2 ile Hızlı HUD açın ya da her şeyi omen-cli ile otomatikleştirin.',
-      modeRgb: 'RGB Stüdyo',
-      modeHud: 'Hızlı HUD',
-      modeCli: 'Terminal CLI',
-      capRgb: 'Otomatik klavye düzeni algılamasıyla 4 bölgeli OMEN, tek bölgeli Victus, Lightbar ve Darfon/Primax tuş bazlı HID aydınlatma.',
-      capOverlay: 'Sistem tepsisi ve ana pencereyle anlık eşzamanlanan hafif Libadwaita hızlı kontrol katmanı (Shift+F2).',
-      capCli: 'Termal profiller, fan eğrileri, MUX geçişi, tanılama ve RGB için betiklenebilir terminal arayüzü.',
-      hwTitle: 'Tüm HP OMEN ve Victus ailesi için tasarlandı.',
-      hwLead: '2019 modellerden 2026 HyperX OMEN ve Transcend serilerine kadar her profil gerçek DMI donanım tablolarıyla doğrulanır.',
-      hwOmen: 'Çift fan WMI, MUX geçişi, 4 bölgeli & tuş bazlı RGB, dinamik GPU boost.',
-      hwVictus: 'Termal profiller, Victus-S fan tabloları, tek bölgeli ışık ve pil koruması.',
-      hwTranscend: 'USB HID tuş bazlı RGB, cTGP/PPAB gücü ve sessiz D3cold tasarrufu.',
-      hwDesktopTitle: 'OMEN ve Victus Masaüstü',
-      hwDesktop: 'Masaüstü kasa RGB bölgeleri, termal profiller ve sade sistem izleme.',
-      stat1: 'Yerel Rust arka plan servisi',
-      stat2: 'Desteklenen anakart profili',
-      stat3: 'Donanımla doğrulanan anakart',
-      stat4: 'Linux dağıtım ailesi',
-      searchPh: 'Anakart ID (ör. 8D42, 8F21) veya model ara...',
-      famAll: 'Tümü',
-      famLegacy: 'Eski Seri',
-      verifiedOnly: 'Yalnızca doğrulananlar',
-      colId: 'Board ID',
-      colModel: 'Model',
-      colYear: 'Yıl',
-      colStatus: 'Durum',
-      colCaps: 'Özellikler',
-      statusVerified: 'Doğrulandı',
-      statusInferred: 'Destekleniyor',
-      boardIdHint: 'ID öğrenme:',
-      submitBoard: 'Anakart bildir',
-      showAll: 'Tüm modelleri göster',
-      showLess: 'Daha az göster',
-      showingCount: '{total} modelden {shown} tanesi gösteriliyor',
-      noMatches: 'Eşleşen anakart bulunamadı.',
-      ecoTitle: 'Açık, denetlenebilir ve topluluk odaklı.',
-      ecoSecTitle: 'Ayrılmış Yetki Güvenliği',
-      ecoSecBody: 'Yetkisiz arayüz, tepsi ve CLI Polkit denetimli D-Bus kullanırken root servisi tüm donanım değerlerini sınırlar ve Secure Boot için modülleri imzalar.',
-      ecoSecLink: 'Güvenlik Politikası',
-      ecoWinBadge: 'Aktif Geliştirmede',
-      ecoWinBody: 'OMEN Gaming Hub ağırlığı olmadan hafif, donanım seviyesinde fan ve RGB kontrolü sunan yerel Windows sürümü üzerinde aktif olarak çalışıyoruz.',
-      ecoOrgTitle: 'Topluluk ve Organizasyon',
-      ecoOrgBody: 'Şeffaf CI süreçleri ve GPL-3.0 lisansıyla omenspace GitHub organizasyonu altında topluluk katkıcıları tarafından geliştirilir.',
-      ctaTitle: 'HP OMEN veya Victus bilgisayarınızda tam kontrole hazır mısınız?',
-      ctaBody: "Bugün Linux için OMEN Space v2.8.2 sürümünü indirin veya GitHub'da aktif olarak geliştirdiğimiz Windows sürümünü takip edin.",
-      ctaGithub: "GitHub'da İncele",
-      disclaimer: 'OMEN Space bağımsız bir açık kaynak projesidir (GPL-3.0) ve HP Inc. ile bağlantılı değildir.',
-      footProduct: 'Ürün',
-      footResources: 'Kaynaklar',
-      footOrg: 'Organizasyon',
-      releases: 'Sürümler',
-      security: 'Güvenlik',
-      dlTitle: "OMEN Space'i İndirin",
-      dlLead: 'Sisteminize uygun sürümü seçin. Kurulum betiği çalışma alanını yerel olarak derler ve DKMS çekirdek modüllerini otomatik yapılandırır.',
-      edStableBadge: 'Önerilen',
-      edStableSub: 'Günlük kullanım için doğrulanmış v2.8.2 sürüm etiketi.',
-      edStable1: 'Test edilmiş kararlı sürüm ve DKMS sürücüleri',
-      edStable2: 'Otomatik bağımlılık çözümü ve MOK imzalama',
-      edStable3: 'GUI güncelleyicide kararlı sürümleri takip eder',
-      edStableBtn: 'Kararlı Sürümü Kur',
-      edCanaryBadge: 'Güncel',
-      edCanarySub: 'Doğrudan main dalındaki en son geliştirmeler.',
-      edCanary1: 'En yeni anakart profilleri ve çekirdek düzeltmeleri',
-      edCanary2: 'Aynı ayrılmış yetki güvenliği ve DKMS',
-      edCanary3: 'GUI güncelleyicide main commitlerini takip eder',
-      edCanaryBtn: 'Canary Sürümü Kur',
-      edWinBadge: 'Windows 10 / 11 · Geliştiriliyor',
-      edWinSub: 'Aktif geliştirme aşamasındaki yerel Windows sürümü.',
-      edWin1: 'Hafif fan ve RGB aydınlatma kontrolü',
-      edWin2: 'OMEN Gaming Hub telemetrisi olmadan',
-      edWin3: "Erken önizleme sürümleri ve kaynak kodu GitHub'da",
-      edWinBtn: 'Son Sürümü İndir',
-      dlTabOneLine: 'Tek Satır Kurulum',
-      dlTabArch: 'Arch (AUR)',
-      dlTabNix: 'NixOS (Flakes)',
-      dlTabManual: 'Manuel Derleme',
-      dlDescOneLine: 'Linux terminalinizde çalıştırın. Dağıtım bağımlılıklarını otomatik çözer, Rust ikililerini derler ve DKMS sürücülerini kurar:',
-      dlDescArch: 'Arch Linux, CachyOS, EndeavourOS veya Manjaro üzerinde doğrudan AUR üzerinden kurun (yay veya paru ile):',
-      dlDescNix: 'Doğrudan NixOS Flake profili olarak kurun:',
-      dlDescManual: 'Desteklenen herhangi bir Linux dağıtımında depoyu klonlayıp manuel kurun:',
-      copy: 'Kopyala',
-      copied: 'Kopyalandı ✓',
-      faqTitle: 'Sıkça Sorulan Sorular',
-      faq1Q: 'Kurulumdan hemen sonra ne yapmalıyım?',
-      faq1A: 'Kullanıcınızın omen-hw grubunu alması için bir kez oturumu kapatıp açın (veya yeniden başlatın), ardından omen-cli system info çalıştırın ya da omen-gui uygulamasını başlatın.',
-      faq2Q: 'Secure Boot açıkken çalışır mı?',
-      faq2A: 'Evet. Kurulum betiği Secure Boot durumunu algılar, hp-wmi ve hp-omen-extra modüllerini MOK anahtarıyla imzalar ve yeniden başlatmada tek seferlik MOK kaydı için sizi yönlendirir.',
-      faq3Q: 'Daha sonra nasıl günceller veya kaldırırım?',
-      faq3A: 'AUR kurulumları için yay -Syu --devel ile güncelleyin. Diğer kurulumlarda omen-gui içindeki Güncellemeler sekmesini kullanabilir veya depo klasöründe sudo ./setup.sh update / sudo ./setup.sh uninstall çalıştırabilirsiniz.',
-      faq4Q: 'Cihazımın DMI Board ID değerini nasıl öğrenebilirim?',
-      faq4A: 'Terminalde cat /sys/class/dmi/id/board_name komutunu çalıştırıp çıkan 4 karakterlik kodu ana sayfadaki uyumluluk tablosunda arayabilirsiniz.'
-    }
-  };
+  var COPY = window.OMEN_I18N || {};
+  var SUPPORTED_LANGS = ['en', 'tr', 'zh', 'es', 'it'];
+
+  function getReleaseTag() {
+    return (window.OMEN_RELEASE && window.OMEN_RELEASE.tag) || 'v2.8.2';
+  }
+
+  function getWindowsTag() {
+    return (window.OMEN_RELEASE && window.OMEN_RELEASE.windowsTag) || '0.0.2';
+  }
+
+  function formatCopy(str) {
+    if (!str) return '';
+    return str
+      .replace(/\{version\}/g, getReleaseTag())
+      .replace(/\{winVersion\}/g, getWindowsTag());
+  }
 
   var DL_COMMANDS = {
-    oneline: {
-      stable: 'curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --stable',
-      canary: 'curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash -s -- --canary'
-    },
+    oneline: 'curl -sSL https://raw.githubusercontent.com/omenspace/omen-space/main/install.sh | sudo bash',
     arch: 'yay -S omen-space-git',
     nix: 'nix profile install github:omenspace/omen-space',
     manual: 'git clone https://github.com/omenspace/omen-space.git && cd omen-space && sudo ./setup.sh install'
   };
+
+  function detectUserOS() {
+    var platform = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
+    return platform.indexOf('win') !== -1 ? 'windows' : 'linux';
+  }
 
   var state = {
     lang: 'en',
@@ -266,53 +37,89 @@
     query: '',
     verifiedOnly: false,
     showAll: false,
-    activeModeCap: 'capRgb',
+    activeModeCap: 'capPerf',
     dlMethod: 'oneline',
-    dlChannel: 'stable'
+    dlOS: detectUserOS()
   };
 
   function detectInitialLang() {
     var saved = localStorage.getItem('omenspace-lang');
-    if (saved === 'en' || saved === 'tr') return saved;
+    if (saved && SUPPORTED_LANGS.indexOf(saved) !== -1) return saved;
     var nav = (navigator.language || '').toLowerCase();
-    return nav.indexOf('tr') === 0 ? 'tr' : 'en';
+    var short = nav.split('-')[0];
+    return SUPPORTED_LANGS.indexOf(short) !== -1 ? short : 'en';
   }
 
   function applyLang(lang) {
+    if (SUPPORTED_LANGS.indexOf(lang) === -1) lang = 'en';
     state.lang = lang;
     localStorage.setItem('omenspace-lang', lang);
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
 
-    var dict = COPY[lang] || COPY.en;
+    var dict = COPY[lang] || COPY.en || {};
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
-      if (key && dict[key]) el.textContent = dict[key];
+      if (key && dict[key]) el.textContent = formatCopy(dict[key]);
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-placeholder');
-      if (key && dict[key]) el.setAttribute('placeholder', dict[key]);
+      if (key && dict[key]) el.setAttribute('placeholder', formatCopy(dict[key]));
+    });
+    document.querySelectorAll('[data-tooltip-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-tooltip-i18n');
+      if (key && dict[key]) el.setAttribute('data-tooltip', formatCopy(dict[key]));
     });
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
     });
 
+    var langSelect = document.getElementById('langSelect');
+    if (langSelect && langSelect.value !== lang) {
+      langSelect.value = lang;
+    }
+
     var modeCap = document.getElementById('modeCaption');
     if (modeCap && dict[state.activeModeCap]) {
-      modeCap.textContent = dict[state.activeModeCap];
+      modeCap.textContent = formatCopy(dict[state.activeModeCap]);
     }
 
     updateInstallerView();
+    updateOSView();
     renderBoards();
     requestAnimationFrame(positionAllIndicators);
   }
 
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    var h = new Date().getHours();
+    return h >= 7 && h < 19 ? 'light' : 'dark';
+  }
+
+  function setTheme(mode) {
+    if (mode !== 'auto' && mode !== 'light' && mode !== 'dark') mode = 'auto';
+    localStorage.setItem('omenspace-theme', mode);
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.dataset.theme = resolveTheme(mode);
+    document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-theme') === mode ? 'true' : 'false');
+    });
+  }
+
   function initTheme() {
     var btn = document.getElementById('themeBtn');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('omenspace-theme', next);
+    var saved = localStorage.getItem('omenspace-theme') || 'auto';
+    setTheme(saved);
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var cur = document.documentElement.dataset.themeMode || 'auto';
+        var next = cur === 'auto' ? 'light' : (cur === 'light' ? 'dark' : 'auto');
+        setTheme(next);
+      });
+    }
+    document.querySelectorAll('[data-set-theme]').forEach(function (seg) {
+      seg.addEventListener('click', function () {
+        setTheme(seg.getAttribute('data-set-theme') || 'auto');
+      });
     });
   }
 
@@ -323,11 +130,13 @@
 
     function close() {
       drawer.classList.remove('is-open');
+      document.body.classList.remove('drawer-open');
       burger.setAttribute('aria-expanded', 'false');
     }
 
     burger.addEventListener('click', function () {
       var open = drawer.classList.toggle('is-open');
+      document.body.classList.toggle('drawer-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
@@ -337,41 +146,7 @@
 
   function initScrollMotion() {
     var progressBar = document.querySelector('.scroll-progress');
-    var parallaxNodes = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ticking = false;
-
-    function update() {
-      ticking = false;
-      var scrollY = window.scrollY || window.pageYOffset || 0;
-      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressBar && maxScroll > 0) {
-        var ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
-        progressBar.style.setProperty('--progress', ratio.toFixed(4));
-      }
-
-      if (!reduced && window.innerWidth > 900) {
-        var vh = window.innerHeight || 900;
-        parallaxNodes.forEach(function (el) {
-          var strength = parseFloat(el.getAttribute('data-parallax')) || 12;
-          var rect = el.getBoundingClientRect();
-          var centerOffset = ((rect.top + rect.height * 0.5) - vh * 0.5) / vh;
-          var shift = Math.max(-strength, Math.min(strength, centerOffset * -strength));
-          el.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0)';
-        });
-      } else {
-        parallaxNodes.forEach(function (el) { el.style.transform = ''; });
-      }
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    update();
+    if (progressBar) progressBar.style.display = 'none';
   }
 
   function initReveals() {
@@ -412,6 +187,16 @@
   function initCounters() {
     var nums = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
     if (!nums.length) return;
+    if (window.OMEN_BOARDS) {
+      nums.forEach(function (el) {
+        var statType = el.getAttribute('data-board-stat');
+        if (statType === 'models' && window.OMEN_BOARDS.modelCount) {
+          el.setAttribute('data-count', String(window.OMEN_BOARDS.modelCount));
+        } else if (statType === 'verified' && window.OMEN_BOARDS.verifiedCount) {
+          el.setAttribute('data-count', String(window.OMEN_BOARDS.verifiedCount));
+        }
+      });
+    }
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function animateCounter(el) {
@@ -521,23 +306,88 @@
   function updateInstallerView() {
     var cmdEl = document.getElementById('dlCommandText');
     var descEl = document.getElementById('installerDesc');
-    var chWrap = document.getElementById('channelToggle');
     if (!cmdEl) return;
 
     var dict = COPY[state.lang] || COPY.en;
     var method = state.dlMethod;
-    if (method === 'oneline') {
-      cmdEl.textContent = DL_COMMANDS.oneline[state.dlChannel];
-      if (descEl) descEl.textContent = dict.dlDescOneLine;
-      if (chWrap) chWrap.style.display = '';
-    } else {
-      cmdEl.textContent = DL_COMMANDS[method] || DL_COMMANDS.oneline.stable;
-      if (chWrap) chWrap.style.display = 'none';
-      if (descEl) {
-        var keyMap = { arch: 'dlDescArch', nix: 'dlDescNix', manual: 'dlDescManual' };
-        descEl.textContent = dict[keyMap[method]] || dict.dlDescOneLine;
-      }
+    cmdEl.textContent = DL_COMMANDS[method] || DL_COMMANDS.oneline;
+    if (descEl) {
+      var keyMap = { oneline: 'dlDescOneLine', arch: 'dlDescArch', nix: 'dlDescNix', manual: 'dlDescManual' };
+      descEl.textContent = dict[keyMap[method]] || dict.dlDescOneLine;
     }
+  }
+
+  function updateOSView() {
+    var cardLinux = document.getElementById('cardLinux');
+    var cardWin = document.getElementById('cardWindows');
+    var btnLinux = document.getElementById('btnSelectLinux');
+    var btnWin = document.getElementById('btnSelectWindows');
+    var linuxBox = document.getElementById('installer');
+    var winBox = document.getElementById('windowsInstaller');
+    var detectText = document.getElementById('osDetectText');
+    var switchBtn = document.getElementById('osSwitchBtn');
+    if (!cardLinux || !cardWin) return;
+
+    var isWin = state.dlOS === 'windows';
+    var dict = COPY[state.lang] || COPY.en;
+
+    cardLinux.classList.toggle('is-featured', !isWin);
+    cardWin.classList.toggle('is-featured', isWin);
+
+    if (btnLinux) {
+      btnLinux.classList.toggle('btn-primary', !isWin);
+      btnLinux.classList.toggle('btn-ghost', isWin);
+    }
+    if (btnWin) {
+      btnWin.classList.toggle('btn-primary', isWin);
+      btnWin.classList.toggle('btn-ghost', !isWin);
+    }
+    if (linuxBox) linuxBox.hidden = isWin;
+    if (winBox) winBox.hidden = !isWin;
+
+    if (detectText) {
+      detectText.textContent = isWin ? dict.osDetectedWin : dict.osDetectedLinux;
+    }
+    if (switchBtn) {
+      switchBtn.textContent = isWin ? dict.osSwitchToLinux : dict.osSwitchToWin;
+    }
+    requestAnimationFrame(positionAllIndicators);
+  }
+
+  function renderRecentChanges() {
+    var tagEl = document.getElementById('recentReleaseTag');
+    var listEl = document.getElementById('recentCommitList');
+    if (!listEl) return;
+
+    var rel = window.OMEN_RELEASE || { tag: 'v2.8.2', recentCommits: [] };
+    if (tagEl) {
+      tagEl.textContent = rel.tag || 'v2.8.2';
+      if (rel.url) tagEl.href = rel.url;
+    }
+
+    function fillCommits(commits) {
+      listEl.textContent = '';
+      if (!Array.isArray(commits) || !commits.length) return;
+      commits.slice(0, 5).forEach(function (c) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = c.url || 'https://github.com/omenspace/omen-space/commits/main';
+        a.target = '_blank';
+        a.rel = 'noopener';
+
+        var sha = document.createElement('code');
+        sha.textContent = c.sha || '';
+        var msg = document.createElement('span');
+        msg.textContent = c.message || '';
+
+        a.appendChild(sha);
+        a.appendChild(msg);
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+    }
+
+    fillCommits(rel.recentCommits);
   }
 
   function initDownloadPage() {
@@ -546,7 +396,6 @@
 
     var track = panel.querySelector('.switcher-track');
     var methodBtns = track ? Array.prototype.slice.call(track.querySelectorAll('.switch-btn')) : [];
-    var chBtns = Array.prototype.slice.call(panel.querySelectorAll('.channel-btn'));
 
     function setMethod(method) {
       state.dlMethod = method;
@@ -557,36 +406,32 @@
       updateInstallerView();
     }
 
-    function setChannel(ch) {
-      state.dlChannel = ch;
-      chBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-channel') === ch ? 'true' : 'false');
-      });
-      updateInstallerView();
-    }
-
     methodBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         setMethod(btn.getAttribute('data-dl-method') || 'oneline');
       });
     });
 
-    chBtns.forEach(function (btn) {
+    document.querySelectorAll('[data-select-os]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        setChannel(btn.getAttribute('data-channel') || 'stable');
+        state.dlOS = btn.getAttribute('data-select-os') || 'linux';
+        updateOSView();
+        var targetBox = state.dlOS === 'windows'
+          ? document.getElementById('windowsInstaller')
+          : document.getElementById('installer');
+        if (targetBox) {
+          targetBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
     });
 
-    document.querySelectorAll('[data-select-channel]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var ch = btn.getAttribute('data-select-channel') || 'stable';
-        setMethod('oneline');
-        setChannel(ch);
-        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        panel.classList.add('is-pulsed');
-        setTimeout(function () { panel.classList.remove('is-pulsed'); }, 1100);
+    var switchBtn = document.getElementById('osSwitchBtn');
+    if (switchBtn) {
+      switchBtn.addEventListener('click', function () {
+        state.dlOS = state.dlOS === 'windows' ? 'linux' : 'windows';
+        updateOSView();
       });
-    });
+    }
 
     document.querySelectorAll('.faq-q').forEach(function (q) {
       q.addEventListener('click', function () {
@@ -599,6 +444,98 @@
 
     if (track) positionIndicator(track);
     updateInstallerView();
+    updateOSView();
+    renderRecentChanges();
+  }
+
+  function initGuidePage() {
+    var sidebar = document.getElementById('docSidebar');
+    var article = document.getElementById('docArticle');
+    var pager = document.getElementById('docPager');
+    var sourceLink = document.getElementById('docSourceLink');
+    var docs = window.OMEN_DOCS;
+    if (!sidebar || !article || !Array.isArray(docs) || !docs.length) return;
+
+    var groups = [];
+    var groupMap = {};
+    docs.forEach(function (d) {
+      if (!groupMap[d.group]) {
+        groupMap[d.group] = { name: d.group, items: [] };
+        groups.push(groupMap[d.group]);
+      }
+      groupMap[d.group].items.push(d);
+    });
+
+    function renderDoc(id) {
+      var idx = 0;
+      for (var i = 0; i < docs.length; i++) {
+        if (docs[i].id === id) { idx = i; break; }
+      }
+      var doc = docs[idx];
+      article.innerHTML = doc.html;
+      if (sourceLink && doc.sourceUrl) sourceLink.href = doc.sourceUrl;
+
+      sidebar.querySelectorAll('.doc-nav-btn').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-doc-id') === doc.id);
+      });
+
+      if (pager) {
+        pager.textContent = '';
+        var prev = idx > 0 ? docs[idx - 1] : null;
+        var next = idx < docs.length - 1 ? docs[idx + 1] : null;
+
+        if (prev) {
+          var pb = document.createElement('button');
+          pb.type = 'button';
+          pb.className = 'btn-pill btn-ghost';
+          pb.textContent = '← ' + prev.title;
+          pb.addEventListener('click', function () { selectDoc(prev.id); });
+          pager.appendChild(pb);
+        } else {
+          pager.appendChild(document.createElement('span'));
+        }
+
+        if (next) {
+          var nb = document.createElement('button');
+          nb.type = 'button';
+          nb.className = 'btn-pill btn-ghost';
+          nb.textContent = next.title + ' →';
+          nb.addEventListener('click', function () { selectDoc(next.id); });
+          pager.appendChild(nb);
+        }
+      }
+    }
+
+    function selectDoc(id) {
+      if (window.location.hash !== '#' + id) {
+        history.replaceState(null, '', '#' + id);
+      }
+      renderDoc(id);
+      window.scrollTo(0, 0);
+    }
+
+    groups.forEach(function (g) {
+      var wrap = document.createElement('div');
+      wrap.className = 'doc-group';
+      var title = document.createElement('div');
+      title.className = 'doc-group-title';
+      title.textContent = g.name;
+      wrap.appendChild(title);
+
+      g.items.forEach(function (item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'doc-nav-btn';
+        btn.setAttribute('data-doc-id', item.id);
+        btn.textContent = item.title;
+        btn.addEventListener('click', function () { selectDoc(item.id); });
+        wrap.appendChild(btn);
+      });
+      sidebar.appendChild(wrap);
+    });
+
+    var initial = (window.location.hash || '').replace('#', '') || docs[0].id;
+    renderDoc(initial);
   }
 
   function initCopyButtons() {
@@ -703,6 +640,7 @@
         tr.appendChild(tdYear);
         tr.appendChild(tdStatus);
         tr.appendChild(tdCaps);
+        tr.addEventListener('click', function () { openBoardModal(m); });
         tbody.appendChild(tr);
       });
     }
@@ -721,6 +659,63 @@
         toggleBtn.textContent = state.showAll ? dict.showLess : dict.showAll + ' (' + filtered.length + ')';
       }
     }
+  }
+
+  function openBoardModal(m) {
+    var modal = document.getElementById('boardModal');
+    if (!modal || !m) return;
+    var dict = COPY[state.lang] || COPY.en;
+
+    var titleEl = document.getElementById('bmTitle');
+    var subEl = document.getElementById('bmSub');
+    var gridEl = document.getElementById('bmGrid');
+    var issueLink = document.getElementById('bmIssueLink');
+
+    if (titleEl) titleEl.textContent = m.name;
+    if (subEl) subEl.textContent = m.id + ' · ' + m.family + ' · ' + (m.year || '') + ' · ' + (m.verified ? dict.statusVerified : dict.statusInferred);
+    if (issueLink) {
+      issueLink.href = 'https://github.com/omenspace/omen-space/issues/new?title=' +
+        encodeURIComponent('Board Report: ' + m.id + ' (' + m.name + ')');
+    }
+
+    if (gridEl) {
+      gridEl.textContent = '';
+      var specs = [
+        ['Fan Control', (m.fanWmi ? 'WMI' : '—') + (m.fanCurves ? ' + Curves' : '')],
+        ['MUX Switch', m.mux ? (m.advOpt ? 'MUX + Adv. Optimus' : 'Supported') : 'No'],
+        ['RGB Lighting', m.rgb && m.rgb !== 'none' ? m.rgb + (m.lightbar ? ' + Lightbar' : '') : 'None'],
+        ['Power Limits', m.powerLimits && m.plRange ? m.plRange[0] + 'W – ' + m.plRange[1] + 'W' : 'Standard'],
+        ['Undervolt', m.undervolt ? 'Supported' : 'No'],
+        ['Battery Care', m.batteryCare ? 'Supported' : 'No']
+      ];
+      specs.forEach(function (pair) {
+        var box = document.createElement('div');
+        box.className = 'board-spec-item';
+        var lbl = document.createElement('span');
+        lbl.textContent = pair[0];
+        var val = document.createElement('strong');
+        val.textContent = pair[1];
+        box.appendChild(lbl);
+        box.appendChild(val);
+        gridEl.appendChild(box);
+      });
+    }
+
+    modal.hidden = false;
+    requestAnimationFrame(function () { modal.classList.add('is-open'); });
+  }
+
+  function initBoardModal() {
+    var modal = document.getElementById('boardModal');
+    var closeBtn = document.getElementById('bmClose');
+    if (!modal) return;
+    function close() {
+      modal.classList.remove('is-open');
+      setTimeout(function () { modal.hidden = true; }, 180);
+    }
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (!modal.hidden && e.key === 'Escape') close(); });
   }
 
   function initBoards() {
@@ -759,22 +754,201 @@
     }
   }
 
+  function initBriefing() {
+    var callout = document.getElementById('dockCallout');
+    if (!callout) return;
+    if (window.innerWidth <= 720) return;
+    if (localStorage.getItem('omenspace-briefed') === '1') return;
+
+    callout.hidden = false;
+    requestAnimationFrame(function () {
+      callout.classList.add('is-visible');
+    });
+
+    var dismissed = false;
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+      localStorage.setItem('omenspace-briefed', '1');
+      callout.classList.remove('is-visible');
+      setTimeout(function () { callout.hidden = true; }, 220);
+    }
+
+    callout.addEventListener('click', dismiss);
+    window.addEventListener('scroll', dismiss, { once: true, passive: true });
+    setTimeout(dismiss, 5500);
+  }
+
+  function initHeroDeck() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.story-media img, .mode-frame img'));
+    var lb = document.getElementById('heroLightbox');
+    var lbImg = document.getElementById('lbImg');
+    var lbCap = document.getElementById('lbCaption');
+    var lbClose = document.getElementById('lbClose');
+    var lbPrev = document.getElementById('lbPrev');
+    var lbNext = document.getElementById('lbNext');
+    if (!imgs.length || !lb) return;
+
+    var total = imgs.length;
+    var active = 0;
+
+    function syncLightbox() {
+      var img = imgs[active];
+      if (!img || !lbImg) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      if (lbCap) lbCap.textContent = img.alt || '';
+    }
+
+    function openLightbox(idx) {
+      active = ((idx % total) + total) % total;
+      syncLightbox();
+      lb.hidden = false;
+      document.body.classList.add('lightbox-open');
+      requestAnimationFrame(function () {
+        lb.classList.add('is-open');
+      });
+    }
+
+    function closeLightbox() {
+      if (lb.hidden) return;
+      lb.classList.remove('is-open');
+      document.body.classList.remove('lightbox-open');
+      setTimeout(function () { lb.hidden = true; }, 200);
+    }
+
+    imgs.forEach(function (img, idx) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function () { openLightbox(idx); });
+    });
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', function () {
+      active = ((active - 1) % total + total) % total;
+      syncLightbox();
+    });
+    if (lbNext) lbNext.addEventListener('click', function () {
+      active = (active + 1) % total;
+      syncLightbox();
+    });
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') {
+        active = ((active - 1) % total + total) % total;
+        syncLightbox();
+      } else if (e.key === 'ArrowRight') {
+        active = (active + 1) % total;
+        syncLightbox();
+      }
+    });
+  }
+
+  var compatTimer = null;
+  function showCompatGuide() {
+    var tip = document.getElementById('compatTip');
+    var shell = document.getElementById('boardsShell');
+    if (!tip || !shell) return;
+    tip.hidden = false;
+    shell.classList.add('is-guided');
+    clearTimeout(compatTimer);
+    compatTimer = setTimeout(function () {
+      tip.hidden = true;
+      shell.classList.remove('is-guided');
+    }, 5500);
+  }
+
+  function initPageTransitions() {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href) return;
+
+      if (href.charAt(0) === '#') {
+        var target = href === '#' ? document.body : document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        var headerH = 72;
+        var startY = window.scrollY || window.pageYOffset || 0;
+        var endY = href === '#top' ? 0 : Math.max(0, target.getBoundingClientRect().top + startY - headerH);
+        var dist = endY - startY;
+        var duration = 420;
+        var startTime = null;
+        if (history.replaceState) history.replaceState(null, '', href);
+
+        if (href === '#hardware') {
+          showCompatGuide();
+        }
+
+        function step(ts) {
+          if (!startTime) startTime = ts;
+          var p = Math.min(1, (ts - startTime) / duration);
+          var ease = 1 - Math.pow(1 - p, 3);
+          window.scrollTo(0, startY + dist * ease);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        return;
+      }
+
+      if (reduced) return;
+      var isGithub = href.indexOf('github.com') !== -1;
+      var isInternalPage = href.indexOf('.html') !== -1 && href.indexOf('http') !== 0;
+      if (!isGithub && !isInternalPage) return;
+
+      e.preventDefault();
+      document.body.classList.add('is-page-leaving');
+
+      setTimeout(function () {
+        if (isGithub && a.getAttribute('target') === '_blank') {
+          window.open(href, '_blank', 'noopener');
+          document.body.classList.remove('is-page-leaving');
+        } else {
+          window.location.href = href;
+        }
+      }, 340);
+    });
+
+    window.addEventListener('pageshow', function () {
+      document.body.classList.remove('is-page-leaving');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     initDrawer();
+    initBriefing();
+    initHeroDeck();
+    initPageTransitions();
     initScrollMotion();
     initReveals();
     initCounters();
     initModeSwitcher();
     initDownloadPage();
+    initGuidePage();
     initCopyButtons();
     initBoards();
+    initBoardModal();
 
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         applyLang(btn.getAttribute('data-set-lang') || 'en');
       });
     });
+
+    var langSelect = document.getElementById('langSelect');
+    if (langSelect) {
+      langSelect.addEventListener('change', function () {
+        applyLang(langSelect.value || 'en');
+      });
+    }
 
     window.addEventListener('resize', positionAllIndicators, { passive: true });
     applyLang(detectInitialLang());
