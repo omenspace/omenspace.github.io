@@ -7,34 +7,34 @@ window.OMEN_RELEASE = {
   "windowsUrl": "https://github.com/omenspace/omen-space-windows/releases/tag/0.0.2",
   "recentCommits": [
     {
-      "sha": "b22f070",
-      "message": "Merge pull request #547 from CodesRahul96/main",
-      "date": "2026-12-22T11:46:44Z",
-      "url": "https://github.com/omenspace/omen-space/commit/b22f070d8dead51dc00d26beb7962eda65321d83"
+      "sha": "4cbcdca",
+      "message": "Merge pull request #549 from Lusty1455/feat/macro-keys-runtime-toggle",
+      "date": "2026-12-22T20:27:32Z",
+      "url": "https://github.com/omenspace/omen-space/commit/4cbcdcac5b973e9d9a71f769dd7143ca313bee36"
     },
     {
-      "sha": "10a11b2",
-      "message": "fix(gui): fix sidebar selection background and checked card text contrast",
-      "date": "2026-12-21T15:48:47Z",
-      "url": "https://github.com/omenspace/omen-space/commit/10a11b2f98499b93a9a76a35b467dcf026010775"
+      "sha": "d5b99de",
+      "message": "Merge pull request #553 from EttoreCSenatore/fix/icon-svg-viewbox",
+      "date": "2026-12-22T20:26:09Z",
+      "url": "https://github.com/omenspace/omen-space/commit/d5b99de96746b4ad5dd5c070f146f098c75bc786"
     },
     {
-      "sha": "682d504",
-      "message": "ci(aur): auto-bump pkgver and sync on packaging changes",
-      "date": "2026-12-21T18:46:55Z",
-      "url": "https://github.com/omenspace/omen-space/commit/682d504cf103cd8e9c8932724b19476cd44cf24f"
+      "sha": "d23e21f",
+      "message": "fix(gui): make bundled icon SVG sizes match their 24x24 viewBox",
+      "date": "2026-12-22T18:25:46Z",
+      "url": "https://github.com/omenspace/omen-space/commit/d23e21f1bacd08f32cf1f75c738ba39a6a0a32ef"
     },
     {
-      "sha": "1b07d4a",
-      "message": "fix(gui): enable disabled systemd daemon on offline recovery",
-      "date": "2026-12-21T18:41:27Z",
-      "url": "https://github.com/omenspace/omen-space/commit/1b07d4a607cdff80692d02d4bdbbf6069ff845b1"
+      "sha": "2c14ea0",
+      "message": "fix(macro): address PR #549 review findings (board_id lookup, legacy switch gating, disable earl",
+      "date": "2026-12-22T14:44:27Z",
+      "url": "https://github.com/omenspace/omen-space/commit/2c14ea015c9177b735dde8023040f6fa23f24855"
     },
     {
-      "sha": "55debc9",
-      "message": "Merge pull request #545 from EttoreCSenatore/fix/gpu-ctgp-rearm",
-      "date": "2026-12-21T09:59:55Z",
-      "url": "https://github.com/omenspace/omen-space/commit/55debc9318984746c23474af1b9e69ac22b19752"
+      "sha": "5375b2a",
+      "message": "feat(macro): add runtime experimental toggle, simplified model tiers, and OMEN/P1-P6 action UI",
+      "date": "2026-12-22T02:52:35Z",
+      "url": "https://github.com/omenspace/omen-space/commit/5375b2addd2680cb0b7ed7f66abac5d11252b3f6"
     }
   ]
 };
