@@ -7,6 +7,18 @@ window.OMEN_RELEASE = {
   "windowsUrl": "https://github.com/omenspace/omen-space-windows/releases/tag/0.0.2",
   "recentCommits": [
     {
+      "sha": "b22f070",
+      "message": "Merge pull request #547 from CodesRahul96/main",
+      "date": "2026-12-22T11:46:44Z",
+      "url": "https://github.com/omenspace/omen-space/commit/b22f070d8dead51dc00d26beb7962eda65321d83"
+    },
+    {
+      "sha": "10a11b2",
+      "message": "fix(gui): fix sidebar selection background and checked card text contrast",
+      "date": "2026-12-21T15:48:47Z",
+      "url": "https://github.com/omenspace/omen-space/commit/10a11b2f98499b93a9a76a35b467dcf026010775"
+    },
+    {
       "sha": "682d504",
       "message": "ci(aur): auto-bump pkgver and sync on packaging changes",
       "date": "2026-12-21T18:46:55Z",
@@ -23,18 +35,6 @@ window.OMEN_RELEASE = {
       "message": "Merge pull request #545 from EttoreCSenatore/fix/gpu-ctgp-rearm",
       "date": "2026-12-21T09:59:55Z",
       "url": "https://github.com/omenspace/omen-space/commit/55debc9318984746c23474af1b9e69ac22b19752"
-    },
-    {
-      "sha": "14ca247",
-      "message": "fix(power): avoid post-sync race during AC cTGP re-arm and test toggle",
-      "date": "2026-12-21T09:56:53Z",
-      "url": "https://github.com/omenspace/omen-space/commit/14ca247772938e70bce21d9c31364e822aed3ce3"
-    },
-    {
-      "sha": "5334b4c",
-      "message": "Merge remote-tracking branch 'origin/main' into fix/gpu-ctgp-rearm",
-      "date": "2026-12-21T09:55:40Z",
-      "url": "https://github.com/omenspace/omen-space/commit/5334b4cbac1553b1296bbffa254482e4361acd72"
     }
   ]
 };
