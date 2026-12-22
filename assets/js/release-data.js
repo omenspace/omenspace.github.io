@@ -7,6 +7,18 @@ window.OMEN_RELEASE = {
   "windowsUrl": "https://github.com/omenspace/omen-space-windows/releases/tag/0.0.2",
   "recentCommits": [
     {
+      "sha": "682d504",
+      "message": "ci(aur): auto-bump pkgver and sync on packaging changes",
+      "date": "2026-12-21T18:46:55Z",
+      "url": "https://github.com/omenspace/omen-space/commit/682d504cf103cd8e9c8932724b19476cd44cf24f"
+    },
+    {
+      "sha": "1b07d4a",
+      "message": "fix(gui): enable disabled systemd daemon on offline recovery",
+      "date": "2026-12-21T18:41:27Z",
+      "url": "https://github.com/omenspace/omen-space/commit/1b07d4a607cdff80692d02d4bdbbf6069ff845b1"
+    },
+    {
       "sha": "55debc9",
       "message": "Merge pull request #545 from EttoreCSenatore/fix/gpu-ctgp-rearm",
       "date": "2026-12-21T09:59:55Z",
@@ -23,18 +35,6 @@ window.OMEN_RELEASE = {
       "message": "Merge remote-tracking branch 'origin/main' into fix/gpu-ctgp-rearm",
       "date": "2026-12-21T09:55:40Z",
       "url": "https://github.com/omenspace/omen-space/commit/5334b4cbac1553b1296bbffa254482e4361acd72"
-    },
-    {
-      "sha": "0a3a95b",
-      "message": "Merge pull request #546 from EttoreCSenatore/fix/test-8a17-min-pwm",
-      "date": "2026-12-21T09:49:49Z",
-      "url": "https://github.com/omenspace/omen-space/commit/0a3a95b6c21fb9ef8fc02b9c0f3d4f0440415048"
-    },
-    {
-      "sha": "c89efe0",
-      "message": "test(capabilities): expect 8A17's minimum_manual_pwm of 67",
-      "date": "2026-12-20T17:38:43Z",
-      "url": "https://github.com/omenspace/omen-space/commit/c89efe0a7a073e67b90c21946fce690f4f603786"
     }
   ]
 };
