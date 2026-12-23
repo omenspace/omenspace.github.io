@@ -7,6 +7,18 @@ window.OMEN_RELEASE = {
   "windowsUrl": "https://github.com/omenspace/omen-space-windows/releases/tag/0.0.2",
   "recentCommits": [
     {
+      "sha": "2e9887f",
+      "message": "Merge pull request #556 from EttoreCSenatore/fix/omen-key-prog2",
+      "date": "2026-12-23T17:51:02Z",
+      "url": "https://github.com/omenspace/omen-space/commit/2e9887f6631b6adeed2a96712b6013807b73d63c"
+    },
+    {
+      "sha": "6523cd8",
+      "message": "fix(hotkey): treat KEY_PROG2 from hp-wmi as the OMEN key",
+      "date": "2026-12-23T15:25:45Z",
+      "url": "https://github.com/omenspace/omen-space/commit/6523cd8a800b8b16b536c1a0a4b8c6915c231526"
+    },
+    {
       "sha": "4cbcdca",
       "message": "Merge pull request #549 from Lusty1455/feat/macro-keys-runtime-toggle",
       "date": "2026-12-22T20:27:32Z",
@@ -23,18 +35,6 @@ window.OMEN_RELEASE = {
       "message": "fix(gui): make bundled icon SVG sizes match their 24x24 viewBox",
       "date": "2026-12-22T18:25:46Z",
       "url": "https://github.com/omenspace/omen-space/commit/d23e21f1bacd08f32cf1f75c738ba39a6a0a32ef"
-    },
-    {
-      "sha": "2c14ea0",
-      "message": "fix(macro): address PR #549 review findings (board_id lookup, legacy switch gating, disable earl",
-      "date": "2026-12-22T14:44:27Z",
-      "url": "https://github.com/omenspace/omen-space/commit/2c14ea015c9177b735dde8023040f6fa23f24855"
-    },
-    {
-      "sha": "5375b2a",
-      "message": "feat(macro): add runtime experimental toggle, simplified model tiers, and OMEN/P1-P6 action UI",
-      "date": "2026-12-22T02:52:35Z",
-      "url": "https://github.com/omenspace/omen-space/commit/5375b2addd2680cb0b7ed7f66abac5d11252b3f6"
     }
   ]
 };
