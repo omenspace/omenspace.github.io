@@ -7,34 +7,34 @@ window.OMEN_RELEASE = {
   "windowsUrl": "https://github.com/omenspace/omen-space-windows/releases/tag/0.0.2",
   "recentCommits": [
     {
-      "sha": "f7ece2b",
-      "message": "Merge pull request #576 from corruptnova/feat/bios-undervolt",
-      "date": "2026-12-25T16:43:43Z",
-      "url": "https://github.com/omenspace/omen-space/commit/f7ece2b821d5b81c4c3d43cf76c854443d236459"
+      "sha": "eb11b57",
+      "message": "Merge pull request #580 from EttoreCSenatore/fix/8f1d-thermal-profile",
+      "date": "2026-12-26T06:36:14Z",
+      "url": "https://github.com/omenspace/omen-space/commit/eb11b57b42dad43788c734dbbce400a109321dbe"
     },
     {
-      "sha": "d0b17cb",
-      "message": "Merge pull request #562 from divyaraj2007/fix/559-multi-kernel-dkms",
-      "date": "2026-12-25T16:42:43Z",
-      "url": "https://github.com/omenspace/omen-space/commit/d0b17cba7453ce4aa78a73ee8ac8107fc43fb008"
+      "sha": "b48dc66",
+      "message": "Merge pull request #581 from omenspace/fix/mux-lock-unsupported-boards",
+      "date": "2026-12-26T06:34:47Z",
+      "url": "https://github.com/omenspace/omen-space/commit/b48dc66cded5bfed6d93457080107b514721cced"
     },
     {
-      "sha": "370043d",
-      "message": "docs: describe the BIOS core voltage offset",
-      "date": "2026-12-25T16:40:19Z",
-      "url": "https://github.com/omenspace/omen-space/commit/370043dfa6550683e516cf84710f157b2c7853be"
+      "sha": "b0a8167",
+      "message": "Merge pull request #583 from omenspace/chore/remove-unused-symbolic-svgs",
+      "date": "2026-12-26T06:33:22Z",
+      "url": "https://github.com/omenspace/omen-space/commit/b0a816726aaeec689873e48c1590838b03ed60d1"
     },
     {
-      "sha": "4570ff2",
-      "message": "Merge remote-tracking branch 'origin/main' into feat/bios-undervolt",
-      "date": "2026-12-25T16:39:12Z",
-      "url": "https://github.com/omenspace/omen-space/commit/4570ff2714ff4aaac351081f50b12c7ad0e868a8"
+      "sha": "91711b7",
+      "message": "fix(mux): allow Hybrid recovery, gate tray menu, and respect BIOS modes",
+      "date": "2026-12-26T06:03:40Z",
+      "url": "https://github.com/omenspace/omen-space/commit/91711b7018bb62e5f03fa704ee69fd73f0cb0916"
     },
     {
-      "sha": "467c3ce",
-      "message": "feat(undervolt): limit how far one reboot can lower a BIOS offset",
-      "date": "2026-12-25T16:39:12Z",
-      "url": "https://github.com/omenspace/omen-space/commit/467c3cea6896dba20c413e7a10fc65b0ccc3a469"
+      "sha": "0baa279",
+      "message": "chore(gui): remove unreferenced legacy omen-*-symbolic.svg assets",
+      "date": "2026-12-25T20:49:56Z",
+      "url": "https://github.com/omenspace/omen-space/commit/0baa2792abd51a5d13ff2daf4bed46666cc7764b"
     }
   ]
 };
